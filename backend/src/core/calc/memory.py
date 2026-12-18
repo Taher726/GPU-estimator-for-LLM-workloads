@@ -1,3 +1,5 @@
+from src.core.constants import GB
+
 def weights_gb(params_billion: float, bytes_per_param: float) -> float:
     # Example: 70B params at FP8 (1 byte each) = 70GB
     return params_billion * bytes_per_param 
@@ -5,8 +7,6 @@ def weights_gb(params_billion: float, bytes_per_param: float) -> float:
 def kv_cache_per_token(n_layers: int, n_kv_heads: int, head_dim: int, kv_bytes: float = 2.0) -> float:
     # Note: The factor 2 is for Keys AND Values
     return 2 * n_layers * n_kv_heads * head_dim * kv_bytes
-
-GB = 1e9
 
 def kv_cache_gb(concurrent_requests: float, tokens_per_request: float, kv_per_token_bytes: float) -> float:
     # Total KV cache for all requests running at the same time
