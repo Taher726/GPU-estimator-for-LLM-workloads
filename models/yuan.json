@@ -1,0 +1,45 @@
+[
+    {
+        "id": "yuan2_2b",
+        "released": "2023-11",
+        "name": "Yuan 2.0 2B",
+        "type": "dense",
+        "params": 2,
+        "layers": 24,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "max_ctx": 8192,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/IEITYuan/Yuan2-2B-hf",
+            "ms": "https://modelscope.cn/models/IEITYuan/Yuan2-2B-hf"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "yuan2_51b",
+        "released": "2024-02",
+        "name": "Yuan 2.0 51B",
+        "type": "dense",
+        "params": 51,
+        "layers": 42,
+        "query_heads": 64,
+        "kv_heads": 64,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 16384,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/IEITYuan/Yuan2-51B-hf",
+            "ms": "https://modelscope.cn/models/IEITYuan/Yuan2-51B-hf"
+        },
+        "status": "legacy"
+    }
+]
