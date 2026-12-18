@@ -1,0 +1,23 @@
+[
+    {
+        "id": "voxtral_small_24b",
+        "released": "2025-07",
+        "name": "Voxtral Small 24B",
+        "type": "dense",
+        "params": 24,
+        "layers": 40,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 32768,
+        "tags": [
+            "audio"
+        ],
+        "links": {
+            "ollama": null,
+            "hf": "https://huggingface.co/mistralai/Voxtral-Small-24B-2507",
+            "ms": null
+        },
+        "status": "active"
+    }
+]

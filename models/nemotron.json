@@ -1,0 +1,281 @@
+[
+    {
+        "id": "nemotron_3_5_bolt_e2b",
+        "name": "NVIDIA Nemotron 3.5 Bolt E2B (5.1B)",
+        "type": "dense",
+        "params": 5.1,
+        "layers": 35,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "global_head_dim": 512,
+        "local_layers": 28,
+        "sliding_window": 512,
+        "hidden_size": 1536,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "reasoning",
+            "coding",
+            "multilingual",
+            "agentic"
+        ],
+        "released": "2026-12",
+        "links": {
+            "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16"
+        },
+        "status": "active"
+    },
+    {
+        "id": "nemotron_3_5_bolt_e4b",
+        "released": "2026-10",
+        "name": "NVIDIA Nemotron 3.5 Bolt E4B (8B)",
+        "type": "dense",
+        "params": 8,
+        "layers": 42,
+        "query_heads": 8,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "global_head_dim": 512,
+        "local_layers": 35,
+        "sliding_window": 512,
+        "hidden_size": 2560,
+        "max_ctx": 65536,
+        "tags": [
+            "chat",
+            "reasoning",
+            "coding",
+            "multilingual",
+            "agentic"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+        },
+        "status": "active"
+    },
+    {
+        "id": "nemotron_3_5_lightning",
+        "released": "2026-08",
+        "name": "NVIDIA Nemotron 3.5 Lightning (30B-A3B)",
+        "type": "moe",
+        "params": 30,
+        "active_params": 3,
+        "experts": 128,
+        "experts_per_token": 6,
+        "moe_execution": "shared_routed",
+        "layers": 52,
+        "mamba_ratio": 0.11538461538461539,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 2688,
+        "max_ctx": 1048576,
+        "tags": [
+            "chat",
+            "reasoning",
+            "coding",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+        },
+        "status": "active"
+    },
+    {
+        "id": "nemotron_3_5_super_vl",
+        "released": "2026-10",
+        "name": "NVIDIA Nemotron 3.5 Super VL (120B-A12B)",
+        "type": "moe",
+        "params": 120,
+        "active_params": 12,
+        "experts": 512,
+        "experts_per_token": 22,
+        "moe_execution": "shared_routed",
+        "layers": 88,
+        "mamba_ratio": 0.09090909090909091,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 1048576,
+        "vision_encoder_params": 0.63,
+        "vision_seq_tokens": 256,
+        "tags": [
+            "chat",
+            "reasoning",
+            "coding",
+            "vision",
+            "multimodal",
+            "multilingual",
+            "agentic"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+            "ms": "https://modelscope.cn/models/NVIDIA/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+        },
+        "status": "active"
+    },
+    {
+        "id": "nemotron_3_nano",
+        "released": "2025-12",
+        "name": "NVIDIA Nemotron 3 Nano (30B-A3B)",
+        "type": "moe",
+        "params": 31.6,
+        "active_params": 3.2,
+        "experts": 128,
+        "experts_per_token": 6,
+        "moe_execution": "shared_routed",
+        "layers": 52,
+        "mamba_ratio": 0.11538461538461539,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 2688,
+        "max_ctx": 1048576,
+        "tags": [
+            "chat",
+            "reasoning",
+            "coding",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+        },
+        "status": "active"
+    },
+    {
+        "id": "nemotron_3_super",
+        "released": "2026-03",
+        "name": "NVIDIA Nemotron 3 Super (120B-A12B)",
+        "type": "moe",
+        "params": 120,
+        "active_params": 12,
+        "experts": 512,
+        "experts_per_token": 22,
+        "moe_execution": "shared_routed",
+        "layers": 88,
+        "mamba_ratio": 0.09090909090909091,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 1048576,
+        "tags": [
+            "chat",
+            "reasoning",
+            "coding",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+        },
+        "status": "active"
+    },
+    {
+        "id": "nemotron_3_ultra",
+        "released": "2026-06",
+        "name": "NVIDIA Nemotron 3 Ultra (550B-A55B)",
+        "type": "moe",
+        "params": 550,
+        "active_params": 55,
+        "experts": 512,
+        "experts_per_token": 22,
+        "moe_execution": "shared_routed",
+        "layers": 108,
+        "mamba_ratio": 0.1111111111111111,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 1048576,
+        "tags": [
+            "chat",
+            "reasoning",
+            "coding",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+        },
+        "status": "active"
+    },
+    {
+        "id": "nemotron_70b",
+        "released": "2024-10",
+        "name": "Nemotron-70B",
+        "type": "dense",
+        "params": 70.6,
+        "layers": 80,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 131072,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+            "ms": "https://modelscope.cn/models/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "nemotron_cascade_14b",
+        "released": "2026-03",
+        "name": "Nemotron-Cascade 14B Thinking",
+        "type": "dense",
+        "params": 14,
+        "layers": 40,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 3584,
+        "max_ctx": 65536,
+        "tags": [
+            "chat",
+            "reasoning"
+        ],
+        "links": {
+            "ollama": "ollama pull nemotron-cascade:14b",
+            "hf": "https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking"
+        },
+        "status": "active"
+    },
+    {
+        "id": "nemotron_cascade_2_30b",
+        "released": "2026-03",
+        "name": "Nemotron-Cascade 2 (30B MoE)",
+        "type": "moe",
+        "params": 30,
+        "active_params": 3,
+        "experts": 128,
+        "experts_per_token": 6,
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 3072,
+        "max_ctx": 65536,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "ollama": "ollama pull nemotron-cascade-2",
+            "hf": "https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "nemotron_cascade_8b",
+        "released": "2026-03",
+        "name": "Nemotron-Cascade 8B",
+        "type": "dense",
+        "params": 8,
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 3072,
+        "max_ctx": 65536,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "ollama": "ollama pull nemotron-cascade:8b",
+            "hf": "https://huggingface.co/nvidia/Nemotron-Cascade-8B"
+        },
+        "status": "active"
+    }
+]

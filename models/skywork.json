@@ -1,0 +1,24 @@
+[
+    {
+        "id": "skywork_13b",
+        "released": "2023-10",
+        "name": "Skywork 13B",
+        "type": "dense",
+        "params": 13,
+        "layers": 52,
+        "kv_heads": 36,
+        "attentions_head": 36,
+        "head_dim": 128,
+        "hidden_size": 4608,
+        "max_ctx": 4096,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Skywork/Skywork-13B-base",
+            "ms": "https://modelscope.cn/models/skywork/Skywork-13B-base"
+        },
+        "status": "legacy"
+    }
+]

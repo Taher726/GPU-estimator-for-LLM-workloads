@@ -1,0 +1,1437 @@
+[
+    {
+        "id": "qwen_1_8b",
+        "released": "2023-12",
+        "name": "Qwen 1.8B",
+        "type": "dense",
+        "params": 1.8,
+        "layers": 24,
+        "kv_heads": 16,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "max_ctx": 8192,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen:1.8b",
+            "hf": "https://huggingface.co/Qwen/Qwen-1_8B",
+            "ms": "https://modelscope.cn/models/qwen/Qwen-1_8B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen_14b",
+        "released": "2023-09",
+        "name": "Qwen 14B",
+        "type": "dense",
+        "params": 14,
+        "layers": 40,
+        "kv_heads": 40,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 8192,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen:14b",
+            "hf": "https://huggingface.co/Qwen/Qwen-14B",
+            "ms": "https://modelscope.cn/models/qwen/Qwen-14B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen_72b",
+        "released": "2023-11",
+        "name": "Qwen 72B",
+        "type": "dense",
+        "params": 72,
+        "layers": 80,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 32768,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen:72b",
+            "hf": "https://huggingface.co/Qwen/Qwen-72B",
+            "ms": "https://modelscope.cn/models/qwen/Qwen-72B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen_7b",
+        "released": "2023-08",
+        "name": "Qwen 7B",
+        "type": "dense",
+        "params": 7.7,
+        "layers": 32,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 8192,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen:7b",
+            "hf": "https://huggingface.co/Qwen/Qwen-7B",
+            "ms": "https://modelscope.cn/models/qwen/Qwen-7B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen1_5_14b",
+        "released": "2024-02",
+        "name": "Qwen1.5 14B",
+        "type": "dense",
+        "params": 14.2,
+        "layers": 40,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 32768,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen1.5-14B-Chat",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen1.5-14B-Chat",
+            "ollama": "https://ollama.com/library/qwen:14b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen1_5_72b",
+        "released": "2024-02",
+        "name": "Qwen1.5 72B",
+        "type": "dense",
+        "params": 72.7,
+        "layers": 80,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 32768,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen1.5-72B-Chat",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen1.5-72B-Chat",
+            "ollama": "https://ollama.com/library/qwen:72b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen1_5_7b",
+        "released": "2024-02",
+        "name": "Qwen1.5 7B",
+        "type": "dense",
+        "params": 7.7,
+        "layers": 32,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 32768,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen1.5-7B-Chat",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen1.5-7B-Chat",
+            "ollama": "https://ollama.com/library/qwen:7b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen1_5_moe_a2_7b",
+        "released": "2024-03",
+        "name": "Qwen1.5-MoE-A2.7B",
+        "type": "moe",
+        "params": 14.3,
+        "active_params": 2.7,
+        "experts": 60,
+        "experts_per_token": 4,
+        "moe_execution": "shared_routed",
+        "mla_ratio": null,
+        "layers": 24,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "max_ctx": 32768,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B-Chat",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen1.5-MoE-A2.7B-Chat",
+            "ollama": "https://ollama.com/library/qwen1.5:moe"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen2_0_5b",
+        "released": "2024-06",
+        "name": "Qwen2 0.5B",
+        "type": "dense",
+        "params": 0.5,
+        "layers": 24,
+        "kv_heads": 2,
+        "head_dim": 64,
+        "hidden_size": 896,
+        "max_ctx": 32768,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2:0.5b",
+            "hf": "https://huggingface.co/Qwen/Qwen2-0.5B",
+            "ms": "https://modelscope.cn/models/qwen/Qwen2-0.5B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen2_1_5b",
+        "released": "2024-06",
+        "name": "Qwen2 1.5B",
+        "type": "dense",
+        "params": 1.5,
+        "layers": 28,
+        "kv_heads": 2,
+        "head_dim": 64,
+        "hidden_size": 1536,
+        "max_ctx": 32768,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2:1.5b",
+            "hf": "https://huggingface.co/Qwen/Qwen2-1.5B",
+            "ms": "https://modelscope.cn/models/qwen/Qwen2-1.5B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen2_57b_a14b",
+        "released": "2024-06",
+        "name": "Qwen2 57B-A14B",
+        "type": "moe",
+        "params": 57.4,
+        "active_params": 14.3,
+        "experts": 64,
+        "experts_per_token": 8,
+        "moe_execution": "shared_routed",
+        "mla_ratio": null,
+        "layers": 28,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 3584,
+        "max_ctx": 65536,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2-57B-A14B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2-57B-A14B-Instruct",
+            "ollama": "https://ollama.com/library/qwen2"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen2_72b",
+        "released": "2024-06",
+        "name": "Qwen2 72B",
+        "type": "dense",
+        "params": 72,
+        "layers": 80,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2:72b",
+            "hf": "https://huggingface.co/Qwen/Qwen2-72B",
+            "ms": "https://modelscope.cn/models/qwen/Qwen2-72B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen2_7b",
+        "released": "2024-06",
+        "name": "Qwen2 7B",
+        "type": "dense",
+        "params": 7,
+        "layers": 28,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 3584,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2:7b",
+            "hf": "https://huggingface.co/Qwen/Qwen2-7B",
+            "ms": "https://modelscope.cn/models/qwen/Qwen2-7B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen2_audio_7b",
+        "released": "2024-08",
+        "name": "Qwen2-Audio 7B",
+        "type": "dense",
+        "params": 7.6,
+        "layers": 28,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 3584,
+        "max_ctx": 8192,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct",
+            "ms": "https://modelscope.cn/models/qwen/Qwen2-Audio-7B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen2_vl_2b",
+        "released": "2024-08",
+        "name": "Qwen2-VL 2B",
+        "type": "dense",
+        "params": 2,
+        "layers": 28,
+        "kv_heads": 2,
+        "head_dim": 64,
+        "hidden_size": 1536,
+        "max_ctx": 32768,
+        "tags": [
+            "multilingual",
+            "vision"
+        ],
+        "vision_seq_tokens": 1280,
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct",
+            "ms": "https://modelscope.cn/models/qwen/Qwen2-VL-2B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen2_vl_72b",
+        "released": "2024-08",
+        "name": "Qwen2-VL 72B",
+        "type": "dense",
+        "params": 72,
+        "layers": 80,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 32768,
+        "tags": [
+            "multilingual",
+            "vision"
+        ],
+        "vision_seq_tokens": 1280,
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2-VL-72B-Instruct",
+            "ms": "https://modelscope.cn/models/qwen/Qwen2-VL-72B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen2_vl_7b",
+        "released": "2024-08",
+        "name": "Qwen2-VL 7B",
+        "type": "dense",
+        "params": 7.6,
+        "layers": 28,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 3584,
+        "max_ctx": 32768,
+        "tags": [
+            "multilingual",
+            "vision"
+        ],
+        "vision_seq_tokens": 1280,
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct",
+            "ms": "https://modelscope.cn/models/qwen/Qwen2-VL-7B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_0_5b",
+        "released": "2024-09",
+        "name": "Qwen2.5 0.5B",
+        "type": "dense",
+        "params": 0.5,
+        "layers": 24,
+        "kv_heads": 2,
+        "head_dim": 64,
+        "hidden_size": 896,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5:0.5b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-0.5B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_1_5b",
+        "released": "2024-09",
+        "name": "Qwen2.5 1.5B",
+        "type": "dense",
+        "params": 1.5,
+        "layers": 28,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 1536,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5:1.5b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-1.5B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_14b",
+        "released": "2024-09",
+        "name": "Qwen2.5 14B",
+        "type": "dense",
+        "params": 14.7,
+        "layers": 48,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5:14b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-14B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_32b",
+        "released": "2024-09",
+        "name": "Qwen2.5 32B",
+        "type": "dense",
+        "params": 32.5,
+        "layers": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5:32b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-32B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_3b",
+        "released": "2024-09",
+        "name": "Qwen2.5 3B",
+        "type": "dense",
+        "params": 3.1,
+        "layers": 36,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5:3b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-3B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_72b",
+        "released": "2024-09",
+        "name": "Qwen2.5 72B",
+        "type": "dense",
+        "params": 72.7,
+        "layers": 80,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5:72b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-72B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_7b",
+        "released": "2024-09",
+        "name": "Qwen2.5 7B",
+        "type": "dense",
+        "params": 7.6,
+        "layers": 28,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 3584,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5:7b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-7B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_coder_0_5b",
+        "released": "2024-11",
+        "name": "Qwen2.5-Coder 0.5B",
+        "type": "dense",
+        "params": 0.5,
+        "layers": 24,
+        "kv_heads": 2,
+        "head_dim": 64,
+        "hidden_size": 896,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "code",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5-coder:0.5b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-Coder-0.5B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_coder_1_5b",
+        "released": "2024-11",
+        "name": "Qwen2.5-Coder 1.5B",
+        "type": "dense",
+        "params": 1.5,
+        "layers": 28,
+        "kv_heads": 2,
+        "head_dim": 64,
+        "hidden_size": 1536,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "code",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5-coder:1.5b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-Coder-1.5B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_coder_14b",
+        "released": "2024-11",
+        "name": "Qwen2.5-Coder 14B",
+        "type": "dense",
+        "params": 14.7,
+        "layers": 48,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "code",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5-coder:14b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-Coder-14B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_coder_32b",
+        "released": "2024-11",
+        "name": "Qwen2.5-Coder 32B",
+        "type": "dense",
+        "params": 32.5,
+        "layers": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "code",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5-coder:32b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-Coder-32B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_coder_3b",
+        "released": "2024-11",
+        "name": "Qwen2.5-Coder 3B",
+        "type": "dense",
+        "params": 3.1,
+        "layers": 36,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "code",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5-coder:3b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-Coder-3B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_coder_7b",
+        "released": "2024-11",
+        "name": "Qwen2.5-Coder 7B",
+        "type": "dense",
+        "params": 7.6,
+        "layers": 28,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 3584,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "code",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen2.5-coder:7b",
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-Coder-7B-Instruct"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_math_72b",
+        "released": "2024-09",
+        "name": "Qwen2.5-Math-72B",
+        "type": "dense",
+        "params": 72.7,
+        "layers": 80,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 4096,
+        "tags": [
+            "chat",
+            "math",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-Math-72B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-Math-72B",
+            "ollama": "https://ollama.com/library/qwen2.5-math"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_math_7b",
+        "released": "2024-09",
+        "name": "Qwen2.5-Math-7B",
+        "type": "dense",
+        "params": 7.6,
+        "layers": 28,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 3584,
+        "max_ctx": 4096,
+        "tags": [
+            "chat",
+            "math",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-Math-7B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-Math-7B-Instruct",
+            "ollama": "https://ollama.com/library/qwen2.5-math:7b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "qwen25_vl_3b",
+        "released": "2025-01",
+        "name": "Qwen2.5-VL 3B",
+        "type": "dense",
+        "params": 3.7,
+        "layers": 28,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "max_ctx": 32768,
+        "tags": [
+            "multilingual",
+            "vision"
+        ],
+        "vision_seq_tokens": 1280,
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-VL-3B-Instruct",
+            "ollama": "ollama pull qwen2.5vl:3b"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen25_vl_72b",
+        "released": "2025-01",
+        "name": "Qwen2.5-VL 72B",
+        "type": "dense",
+        "params": 72.7,
+        "layers": 80,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 32768,
+        "tags": [
+            "multilingual",
+            "vision"
+        ],
+        "vision_seq_tokens": 1280,
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-VL-72B-Instruct",
+            "ollama": "ollama pull qwen2.5vl:72b"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen25_vl_7b",
+        "released": "2025-01",
+        "name": "Qwen2.5-VL 7B",
+        "type": "dense",
+        "params": 8.3,
+        "layers": 28,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 3584,
+        "max_ctx": 32768,
+        "tags": [
+            "multilingual",
+            "vision"
+        ],
+        "vision_seq_tokens": 1280,
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen2.5-VL-7B-Instruct",
+            "ollama": "ollama pull qwen2.5vl:7b"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_14b",
+        "released": "2025-04",
+        "name": "Qwen3 14B",
+        "type": "dense",
+        "params": 14.8,
+        "layers": 40,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen3:14b",
+            "hf": "https://huggingface.co/Qwen/Qwen3-14B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3-14B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_235b",
+        "name": "Qwen3 235B A22B (MoE)",
+        "type": "moe",
+        "params": 235,
+        "active_params": 22,
+        "experts": 128,
+        "experts_per_token": 8,
+        "mla_ratio": null,
+        "layers": 94,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "released": "2025-04",
+        "links": {
+            "ollama": "ollama pull qwen3:235b",
+            "hf": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3-235B-A22B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_30b_a3b",
+        "name": "Qwen3 30B-A3B",
+        "type": "moe",
+        "params": 30,
+        "active_params": 3,
+        "experts": 128,
+        "experts_per_token": 8,
+        "layers": 48,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "released": "2025-04",
+        "links": {
+            "ollama": "ollama pull qwen3:30b-a3b",
+            "hf": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-Instruct-2507"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_32b",
+        "name": "Qwen3 32B",
+        "type": "dense",
+        "params": 32.8,
+        "layers": 64,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "released": "2025-04",
+        "links": {
+            "ollama": "ollama pull qwen3:32b",
+            "hf": "https://huggingface.co/Qwen/Qwen3-32B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3-32B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_4b",
+        "released": "2025-04",
+        "name": "Qwen3 4B",
+        "type": "dense",
+        "params": 4,
+        "layers": 36,
+        "query_heads": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 2560,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen3:4b",
+            "hf": "https://huggingface.co/Qwen/Qwen3-4B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3-4B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_6_27b",
+        "name": "Qwen3.6 27B",
+        "type": "dense",
+        "params": 27,
+        "layers": 64,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "linear_attention_layers": 48,
+        "local_layers": 48,
+        "sliding_window": 0,
+        "hidden_size": 5120,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "released": "2026-04",
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3.6-27B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.6-27B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_6_35b_a3b",
+        "name": "Qwen3.6 35B A3B (MoE)",
+        "type": "moe",
+        "params": 35,
+        "active_params": 3,
+        "experts": 256,
+        "experts_per_token": 8,
+        "moe_execution": "shared_routed",
+        "layers": 40,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "local_layers": 30,
+        "sliding_window": 0,
+        "hidden_size": 2048,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "released": "2026-04",
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.6-35B-A3B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_8b",
+        "released": "2025-04",
+        "name": "Qwen3 8B",
+        "type": "dense",
+        "params": 8.2,
+        "layers": 36,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen3:8b",
+            "hf": "https://huggingface.co/Qwen/Qwen3-8B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3-8B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_coder_480b",
+        "released": "2025-07",
+        "name": "Qwen3-Coder 480B",
+        "type": "moe",
+        "params": 480,
+        "active_params": 35,
+        "experts": 160,
+        "experts_per_token": 8,
+        "layers": 62,
+        "kv_heads": 128,
+        "head_dim": 128,
+        "hidden_size": 7168,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "code",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3-Coder-480B-A35B-Instruct"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_coder_next_80b",
+        "released": "2025-01",
+        "name": "Qwen3 Coder Next 80B",
+        "type": "moe",
+        "params": 80,
+        "active_params": 3,
+        "experts": 64,
+        "experts_per_token": 2,
+        "layers": 48,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "code",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": null,
+            "hf": "https://huggingface.co/Qwen/qwen3-coder-next",
+            "ms": "https://modelscope.cn/models/qwen/qwen3-coder-next"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_next_80b",
+        "name": "Qwen3-Next 80B-A3B",
+        "type": "moe",
+        "params": 80,
+        "active_params": 3,
+        "experts": 512,
+        "experts_per_token": 10,
+        "moe_execution": "shared_routed",
+        "layers": 48,
+        "linear_attention_layers": 36,
+        "local_layers": 36,
+        "sliding_window": 0,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "hidden_size": 2048,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual",
+            "reasoning"
+        ],
+        "released": "2025-09",
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3-Next-80B-A3B-Instruct"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_vl_235b_a22b",
+        "name": "Qwen3-VL-235B-A22B",
+        "type": "moe",
+        "params": 235,
+        "active_params": 22,
+        "experts": 128,
+        "experts_per_token": 8,
+        "layers": 94,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual",
+            "vision",
+            "multimodal"
+        ],
+        "vision_seq_tokens": 1280,
+        "released": "2025-09",
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen3_vl_8b",
+        "name": "Qwen3-VL 8B",
+        "type": "dense",
+        "params": 8.2,
+        "layers": 36,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual",
+            "vision",
+            "multimodal"
+        ],
+        "vision_seq_tokens": 1280,
+        "released": "2025-10",
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen35_122b_a10b",
+        "released": "2026-02",
+        "name": "Qwen3.5 122B-A10B",
+        "type": "moe",
+        "params": 122,
+        "active_params": 10,
+        "experts": 256,
+        "experts_per_token": 8,
+        "moe_execution": "shared_routed",
+        "layers": 48,
+        "linear_attention_layers": 36,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "hidden_size": 3072,
+        "query_heads": 32,
+        "attention_layers": 12,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen35_27b",
+        "released": "2026-02",
+        "name": "Qwen3.5 27B",
+        "type": "dense",
+        "params": 27,
+        "layers": 64,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "linear_attention_layers": 48,
+        "local_layers": 48,
+        "sliding_window": 0,
+        "hidden_size": 5120,
+        "max_ctx": 262144,
+        "vision_encoder_params": 0.8,
+        "vision_seq_tokens": 1280,
+        "query_heads": 24,
+        "attention_layers": 16,
+        "tags": [
+            "chat",
+            "multilingual",
+            "vision",
+            "multimodal"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen3.5:27b",
+            "hf": "https://huggingface.co/Qwen/Qwen3.5-27B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.5-27B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen35_2b",
+        "released": "2026-03",
+        "name": "Qwen3.5 2B",
+        "type": "dense",
+        "params": 2,
+        "layers": 24,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "linear_attention_layers": 18,
+        "local_layers": 18,
+        "sliding_window": 0,
+        "hidden_size": 2048,
+        "max_ctx": 262144,
+        "query_heads": 8,
+        "attention_layers": 6,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen3.5:2b",
+            "hf": "https://huggingface.co/Qwen/Qwen3.5-2B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.5-2B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen35_35b_a3b",
+        "released": "2026-02",
+        "name": "Qwen3.5 35B-A3B",
+        "type": "moe",
+        "params": 35,
+        "active_params": 3,
+        "experts": 256,
+        "experts_per_token": 8,
+        "moe_execution": "shared_routed",
+        "layers": 40,
+        "linear_attention_layers": 30,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "hidden_size": 2048,
+        "max_ctx": 262144,
+        "query_heads":16,
+        "attention_layers": 10,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen3.5:35b-a3b",
+            "hf": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen35_397b_a17b",
+        "released": "2026-02",
+        "name": "Qwen3.5 397B-A17B",
+        "type": "moe",
+        "params": 397,
+        "active_params": 17,
+        "experts": 512,
+        "experts_per_token": 10,
+        "moe_execution": "shared_routed",
+        "layers": 60,
+        "linear_attention_layers": 45,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "hidden_size": 4096,
+        "max_ctx": 262144,
+        "query_heads": 64,
+        "attention_layers": 15,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.5-397B-A17B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen35_4b",
+        "released": "2026-03",
+        "name": "Qwen3.5 4B",
+        "type": "dense",
+        "params": 4,
+        "layers": 32,
+        "query_heads": 16,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "linear_attention_layers": 24,
+        "local_layers": 24,
+        "sliding_window": 0,
+        "hidden_size": 2560,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen3.5:4b",
+            "hf": "https://huggingface.co/Qwen/Qwen3.5-4B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.5-4B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen35_9b",
+        "released": "2026-03",
+        "name": "Qwen3.5 9B",
+        "type": "dense",
+        "params": 9,
+        "layers": 32,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "linear_attention_layers": 24,
+        "local_layers": 24,
+        "sliding_window": 0,
+        "hidden_size": 4096,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull qwen3.5:9b",
+            "hf": "https://huggingface.co/Qwen/Qwen3.5-9B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.5-9B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen38_27b",
+        "name": "Qwen3.8-27B",
+        "type": "dense",
+        "params": 27,
+        "layers": 64,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "linear_attention_layers": 48,
+        "local_layers": 48,
+        "sliding_window": 0,
+        "hidden_size": 5120,
+        "max_ctx": 262144,
+        "vision_encoder_params": 0.8,
+        "vision_seq_tokens": 1280,
+        "tags": [
+            "chat",
+            "multilingual",
+            "coding",
+            "vision",
+            "multimodal"
+        ],
+        "released": "2026-08",
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3.8-27B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.8-27B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen38_flash_next",
+        "name": "Qwen3.8-Flash-Next (125B-A6B)",
+        "type": "moe",
+        "params": 180,
+        "active_params": 6,
+        "experts": 512,
+        "experts_per_token": 10,
+        "moe_execution": "shared_routed",
+        "layers": 48,
+        "linear_attention_layers": 36,
+        "local_layers": 36,
+        "sliding_window": 0,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "hidden_size": 2560,
+        "max_ctx": 262144,
+        "vision_encoder_params": 0.8,
+        "vision_seq_tokens": 1280,
+        "tags": [
+            "chat",
+            "multilingual",
+            "coding",
+            "reasoning",
+            "vision",
+            "multimodal"
+        ],
+        "released": "2026-08",
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen38_max",
+        "name": "Qwen3.8-Max (2.4T-A95B)",
+        "type": "moe",
+        "params": 2400,
+        "active_params": 95,
+        "experts": 512,
+        "experts_per_token": 10,
+        "moe_execution": "shared_routed",
+        "layers": 92,
+        "linear_attention_layers": 69,
+        "local_layers": 69,
+        "sliding_window": 0,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "hidden_size": 8192,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "multilingual",
+            "coding",
+            "reasoning"
+        ],
+        "released": "2026-08",
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen3.8-2.4T-A95B"
+        },
+        "status": "active"
+    },
+    {
+        "id": "qwen4_35b_a3b",
+        "name": "Qwen4-35B-A3B",
+        "type": "moe",
+        "params": 57,
+        "active_params": 3,
+        "experts": 256,
+        "experts_per_token": 8,
+        "moe_execution": "shared_routed",
+        "layers": 40,
+        "linear_attention_layers": 30,
+        "local_layers": 30,
+        "sliding_window": 0,
+        "query_heads": 16,
+        "kv_heads": 2,
+        "head_dim": 256,
+        "hidden_size": 2048,
+        "max_ctx": 1048576,
+        "vision_encoder_params": 0.4,
+        "vision_encoder_in_params": true,
+        "vision_seq_tokens": 576,
+        "tags": [
+            "chat",
+            "multilingual",
+            "coding",
+            "reasoning",
+            "vision",
+            "multimodal",
+            "agentic"
+        ],
+        "released": "2026-12",
+        "links": {
+            "hf": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+            "ms": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B"
+        },
+        "status": "active"
+    }
+]

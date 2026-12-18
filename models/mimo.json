@@ -1,0 +1,130 @@
+[
+    {
+        "id": "mimo_v2_5_pro",
+        "name": "MiMo-V2.5-Pro",
+        "type": "moe",
+        "params": 1020,
+        "active_params": 42,
+        "experts": 384,
+        "experts_per_token": 8,
+        "layers": 70,
+        "query_heads": 128,
+        "kv_heads": 8,
+        "head_dim": 192,
+        "hidden_size": 6144,
+        "local_layers": 60,
+        "sliding_window": 128,
+        "max_ctx": 1048576,
+        "tags": [
+            "chat",
+            "reasoning",
+            "multilingual"
+        ],
+        "released": "2026-04",
+        "links": {
+            "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro"
+        },
+        "status": "active"
+    },
+    {
+        "id": "mimo_v2_6_flash",
+        "name": "MiMo-V2.6-Flash",
+        "type": "moe",
+        "params": 309,
+        "active_params": 15,
+        "experts": 256,
+        "experts_per_token": 8,
+        "layers": 48,
+        "query_heads": 64,
+        "kv_heads": 8,
+        "head_dim": 192,
+        "global_kv_heads": 4,
+        "global_head_dim": 192,
+        "hidden_size": 4096,
+        "local_layers": 39,
+        "sliding_window": 128,
+        "max_ctx": 1048576,
+        "vision_encoder_params": 0.681,
+        "vision_seq_tokens": 8192,
+        "tags": [
+            "chat",
+            "reasoning",
+            "multilingual",
+            "coding",
+            "vision",
+            "multimodal",
+            "audio",
+            "agentic"
+        ],
+        "released": "2026-09",
+        "links": {
+            "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+            "ms": "https://modelscope.cn/models/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+        },
+        "status": "active"
+    },
+    {
+        "id": "mimo_v2_6_pro",
+        "name": "MiMo-V2.6-Pro",
+        "type": "moe",
+        "params": 1020,
+        "active_params": 42,
+        "experts": 384,
+        "experts_per_token": 8,
+        "layers": 70,
+        "query_heads": 128,
+        "kv_heads": 8,
+        "head_dim": 192,
+        "hidden_size": 6144,
+        "local_layers": 60,
+        "sliding_window": 128,
+        "max_ctx": 1048576,
+        "vision_encoder_params": 0.681,
+        "vision_seq_tokens": 8192,
+        "tags": [
+            "chat",
+            "reasoning",
+            "multilingual",
+            "coding",
+            "vision",
+            "multimodal",
+            "audio",
+            "agentic"
+        ],
+        "released": "2026-09",
+        "links": {
+            "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+            "ms": "https://modelscope.cn/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+        },
+        "status": "active"
+    },
+    {
+        "id": "mimo_v2_flash",
+        "name": "MiMo-V2-Flash",
+        "type": "moe",
+        "params": 309,
+        "active_params": 15,
+        "experts": 256,
+        "experts_per_token": 8,
+        "layers": 48,
+        "query_heads": 64,
+        "kv_heads": 8,
+        "head_dim": 192,
+        "global_kv_heads": 4,
+        "global_head_dim": 192,
+        "hidden_size": 4096,
+        "local_layers": 39,
+        "sliding_window": 128,
+        "max_ctx": 262144,
+        "tags": [
+            "chat",
+            "reasoning",
+            "multilingual"
+        ],
+        "released": "2025-12",
+        "links": {
+            "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash"
+        },
+        "status": "active"
+    }
+]

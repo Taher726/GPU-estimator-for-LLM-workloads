@@ -1,0 +1,106 @@
+[
+    {
+        "id": "nous_hermes_13b",
+        "released": "2023-07",
+        "name": "Nous Hermes 13B",
+        "type": "dense",
+        "params": 13,
+        "layers": 40,
+        "kv_heads": 40,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 4096,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "ollama": "ollama pull nous-hermes:13b",
+            "hf": "https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "nous_hermes_7b",
+        "released": "2023-07",
+        "name": "Nous Hermes 7B",
+        "type": "dense",
+        "params": 7,
+        "layers": 32,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 4096,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "ollama": "ollama pull nous-hermes:7b",
+            "hf": "https://huggingface.co/NousResearch/Nous-Hermes-llama-2-7b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "nous_hermes2_llama3_8b",
+        "released": "2024-04",
+        "name": "Nous Hermes 2 Llama 3 8B",
+        "type": "dense",
+        "params": 8,
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 8192,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "ollama": "ollama pull nous-hermes2-llama3",
+            "hf": "https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "nous_hermes2_mixtral",
+        "released": "2024-01",
+        "name": "Nous Hermes 2 Mixtral 8x7B",
+        "type": "moe",
+        "params": 46.7,
+        "active_params": 12.9,
+        "experts": 8,
+        "experts_per_token": 2,
+        "mla_ratio": null,
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 32768,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "ollama": "ollama pull nous-hermes2-mixtral",
+            "hf": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "nous_hermes2_yi_34b",
+        "released": "2024-01",
+        "name": "Nous Hermes 2 Yi 34B",
+        "type": "dense",
+        "params": 34,
+        "layers": 60,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "hidden_size": 7168,
+        "max_ctx": 4096,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/NousResearch/Nous-Hermes-2-Yi-34B"
+        },
+        "status": "legacy"
+    }
+]

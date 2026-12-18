@@ -1,0 +1,122 @@
+[
+    {
+        "id": "olmicro_1_4b",
+        "name": "Olmicro 1.4B",
+        "type": "dense",
+        "params": 1.42,
+        "layers": 20,
+        "linear_attention_layers": 16,
+        "local_layers": 16,
+        "sliding_window": 0,
+        "query_heads": 16,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 1280,
+        "max_ctx": 65536,
+        "tags": [
+            "chat"
+        ],
+        "released": "2026-11",
+        "links": {
+            "hf": "https://huggingface.co/allenai/olmicro-1.4b-base",
+            "ms": "https://modelscope.cn/models/allenai/olmicro-1.4b-base"
+        },
+        "status": "active"
+    },
+    {
+        "id": "olmicro_2_7b",
+        "name": "Olmicro 2.7B",
+        "type": "dense",
+        "params": 2.69,
+        "layers": 30,
+        "linear_attention_layers": 24,
+        "local_layers": 24,
+        "sliding_window": 0,
+        "query_heads": 16,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 1536,
+        "max_ctx": 65536,
+        "tags": [
+            "chat"
+        ],
+        "released": "2026-11",
+        "links": {
+            "hf": "https://huggingface.co/allenai/olmicro-2.7b-base",
+            "ms": "https://modelscope.cn/models/allenai/olmicro-2.7b-base"
+        },
+        "status": "active"
+    },
+    {
+        "id": "olmicro_275m",
+        "name": "Olmicro 275M",
+        "type": "dense",
+        "params": 0.276,
+        "layers": 10,
+        "linear_attention_layers": 8,
+        "local_layers": 8,
+        "sliding_window": 0,
+        "query_heads": 8,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 640,
+        "max_ctx": 65536,
+        "tags": [
+            "chat"
+        ],
+        "released": "2026-11",
+        "links": {
+            "hf": "https://huggingface.co/allenai/olmicro-275m-base",
+            "ms": "https://modelscope.cn/models/allenai/olmicro-275m-base"
+        },
+        "status": "active"
+    },
+    {
+        "id": "olmicro_450m",
+        "name": "Olmicro 450M",
+        "type": "dense",
+        "params": 0.454,
+        "layers": 15,
+        "linear_attention_layers": 12,
+        "local_layers": 12,
+        "sliding_window": 0,
+        "query_heads": 8,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 768,
+        "max_ctx": 65536,
+        "tags": [
+            "chat"
+        ],
+        "released": "2026-11",
+        "links": {
+            "hf": "https://huggingface.co/allenai/olmicro-450m-base",
+            "ms": "https://modelscope.cn/models/allenai/olmicro-450m-base"
+        },
+        "status": "active"
+    },
+    {
+        "id": "olmicro_810m",
+        "name": "Olmicro 810M",
+        "type": "dense",
+        "params": 0.81,
+        "layers": 15,
+        "linear_attention_layers": 12,
+        "local_layers": 12,
+        "sliding_window": 0,
+        "query_heads": 16,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 1024,
+        "max_ctx": 65536,
+        "tags": [
+            "chat"
+        ],
+        "released": "2026-11",
+        "links": {
+            "hf": "https://huggingface.co/allenai/olmicro-810m-base",
+            "ms": "https://modelscope.cn/models/allenai/olmicro-810m-base"
+        },
+        "status": "active"
+    }
+]

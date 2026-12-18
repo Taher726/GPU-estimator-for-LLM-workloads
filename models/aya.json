@@ -1,0 +1,44 @@
+[
+    {
+        "id": "aya_expanse_32b",
+        "released": "2024-10",
+        "name": "Aya Expanse 32B",
+        "type": "dense",
+        "params": 32,
+        "layers": 40,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 8192,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/CohereForAI/aya-expanse-32b",
+            "ms": "https://modelscope.cn/models/AI-ModelScope/aya-expanse-32b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "aya_expanse_8b",
+        "released": "2024-10",
+        "name": "Aya Expanse 8B",
+        "type": "dense",
+        "params": 8,
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 8192,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/CohereForAI/aya-expanse-8b",
+            "ms": "https://modelscope.cn/models/AI-ModelScope/aya-expanse-8b"
+        },
+        "status": "legacy"
+    }
+]

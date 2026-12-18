@@ -1,0 +1,98 @@
+[
+    {
+        "id": "mamba_1_4b",
+        "released": "2023-12",
+        "name": "Mamba 1.4B",
+        "type": "dense",
+        "params": 1.4,
+        "layers": 48,
+        "kv_heads": 1,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "vocab_size": 50277,
+        "max_ctx": 8192,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/state-spaces/mamba-1.4b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "mamba_130m",
+        "released": "2023-12",
+        "name": "Mamba 130M",
+        "type": "dense",
+        "params": 0.13,
+        "layers": 24,
+        "kv_heads": 1,
+        "head_dim": 128,
+        "hidden_size": 768,
+        "max_ctx": 8192,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/state-spaces/mamba-130m"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "mamba_2_8b",
+        "released": "2023-12",
+        "name": "Mamba 2.8B",
+        "type": "dense",
+        "params": 2.8,
+        "layers": 64,
+        "kv_heads": 1,
+        "head_dim": 128,
+        "hidden_size": 2560,
+        "max_ctx": 8192,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/state-spaces/mamba-2.8b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "mamba_370m",
+        "released": "2023-12",
+        "name": "Mamba 370M",
+        "type": "dense",
+        "params": 0.37,
+        "layers": 48,
+        "kv_heads": 1,
+        "head_dim": 128,
+        "hidden_size": 1024,
+        "max_ctx": 8192,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/state-spaces/mamba-370m"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "mamba_790m",
+        "released": "2023-12",
+        "name": "Mamba 790M",
+        "type": "dense",
+        "params": 0.79,
+        "layers": 48,
+        "kv_heads": 1,
+        "head_dim": 128,
+        "hidden_size": 1536,
+        "max_ctx": 8192,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/state-spaces/mamba-790m"
+        },
+        "status": "legacy"
+    }
+]
