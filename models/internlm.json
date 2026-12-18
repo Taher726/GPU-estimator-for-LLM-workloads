@@ -1,0 +1,131 @@
+[
+    {
+        "id": "internlm_20b",
+        "released": "2023-09",
+        "name": "InternLM 20B",
+        "type": "dense",
+        "params": 20,
+        "layers": 60,
+        "kv_heads": 40,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 16384,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/internlm/internlm-20b",
+            "ms": "https://modelscope.cn/models/Shanghai_AI_Laboratory/internlm-20b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "internlm_7b",
+        "released": "2023-07",
+        "name": "InternLM 7B",
+        "type": "dense",
+        "params": 7,
+        "layers": 32,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 8192,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/internlm/internlm-7b",
+            "ms": "https://modelscope.cn/models/Shanghai_AI_Laboratory/internlm-7b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "internlm2_5_20b",
+        "released": "2024-07",
+        "name": "InternLM 2.5 20B",
+        "type": "dense",
+        "params": 19.9,
+        "layers": 48,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 6144,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/internlm/internlm2_5-20b-chat",
+            "ms": "https://modelscope.cn/models/Shanghai_AI_Laboratory/internlm2_5-20b-chat"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "internlm2_5_7b",
+        "released": "2024-07",
+        "name": "InternLM2.5 7B",
+        "type": "dense",
+        "params": 7.7,
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 1048576,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/internlm/internlm2_5-7b-chat",
+            "ms": "https://modelscope.cn/models/Shanghai_AI_Laboratory/internlm2_5-7b-chat",
+            "ollama": "https://ollama.com/library/internlm2"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "internlm2_7b",
+        "released": "2024-01",
+        "name": "InternLM2 7B",
+        "type": "dense",
+        "params": 7.7,
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 32768,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/internlm/internlm2-chat-7b",
+            "ms": "https://modelscope.cn/models/Shanghai_AI_Laboratory/internlm2-chat-7b",
+            "ollama": "https://ollama.com/library/internlm2:7b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "internlm3_8b",
+        "released": "2025-01",
+        "name": "InternLM 3 8B",
+        "type": "dense",
+        "params": 8,
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 131072,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "ollama": "ollama pull internlm3",
+            "hf": "https://huggingface.co/internlm/internlm3-8b-instruct",
+            "ms": "https://modelscope.cn/models/Shanghai_AI_Laboratory/internlm3-8b-instruct"
+        },
+        "status": "active"
+    }
+]

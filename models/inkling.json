@@ -1,0 +1,76 @@
+[
+    {
+        "id": "inkling_2_mini",
+        "name": "Inkling 2 Mini (26.4B-A3.4B)",
+        "type": "moe",
+        "params": 26.4,
+        "active_params": 3.4,
+        "experts": 128,
+        "experts_per_token": 8,
+        "moe_execution": "routed",
+        "mla_ratio": null,
+        "layers": 24,
+        "query_heads": 24,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 2304,
+        "local_layers": 20,
+        "sliding_window": 1024,
+        "max_ctx": 1048576,
+        "vision_encoder_params": 0.29,
+        "vision_encoder_in_params": true,
+        "vision_seq_tokens": 1024,
+        "tags": [
+            "chat",
+            "coding",
+            "reasoning",
+            "vision",
+            "multimodal",
+            "multilingual",
+            "agentic"
+        ],
+        "released": "2026-11",
+        "links": {
+            "hf": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+            "ms": "https://modelscope.cn/models/thinkingmachines/Inkling-2-Mini"
+        },
+        "status": "active"
+    },
+    {
+        "id": "inkling_2_small",
+        "name": "Inkling 2 Small (594B-A17B)",
+        "type": "moe",
+        "params": 594,
+        "active_params": 17,
+        "experts": 384,
+        "experts_per_token": 8,
+        "moe_execution": "routed",
+        "mla_ratio": null,
+        "layers": 48,
+        "query_heads": 48,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4608,
+        "local_layers": 40,
+        "sliding_window": 1024,
+        "max_ctx": 1048576,
+        "vision_encoder_params": 0.29,
+        "vision_encoder_in_params": true,
+        "vision_seq_tokens": 1024,
+        "tags": [
+            "chat",
+            "coding",
+            "reasoning",
+            "vision",
+            "multimodal",
+            "multilingual",
+            "agentic"
+        ],
+        "released": "2026-11",
+        "links": {
+            "hf": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+            "ms": "https://modelscope.cn/models/thinkingmachines/Inkling-2-Small"
+        },
+        "status": "active"
+    }
+]
