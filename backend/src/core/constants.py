@@ -1,10 +1,3 @@
-"""All tunable constants in ONE file.
-
-Nothing here is a law of physics: MBU, MFU, latencies and bandwidths are
-starting assumptions. Replace them with values calibrated from real vLLM runs
-(see the validation section of the guide) and cite the source in the report.
-"""
-
 GB = 1e9
 
 # --- Efficiency factors (fraction of the theoretical peak actually reached) ---

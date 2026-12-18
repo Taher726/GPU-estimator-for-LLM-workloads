@@ -49,20 +49,18 @@ class ModelSpec:
 
 
 @dataclass(frozen=True)
-class GPUSpec:
-    """One GPU. Field names match the older src/data/gpus.py dataclass
-    (`bandwidth`, `tflops_fp16`, `tflops_fp8`) so both can be used."""
-
+class GPU:
     id: str
     name: str
+    tier: str  # "datacenter", "workstation" or "consumer"
     vram_gb: float
-    bandwidth: float                 # memory bandwidth, GB/s
-    tflops_fp16: float               # dense tensor-core TFLOPS (FP16/BF16)
-    tflops_fp8: float | None = None  # dense FP8 TFLOPS, None if no FP8 support
-    nvlink_gbs: float | None = None  # TOTAL bidirectional NVLink GB/s (vendor figure)
-    tdp: float | None = None
-    tier: str = "datacenter"
-    price_hour: float | None = None
+    bandwidth_gbs: float
+    bw_utilization: float | None   # None -> use constants.MBU
+    tflops_bf16: float
+    tflops_int8: float | None = None
+    tflops_int4: float | None = None
+    nvlink_gbs: float | None = None
+    price_hour: float | None = None   # fill in later for cost-based ranking
 
 
 @dataclass(frozen=True)
