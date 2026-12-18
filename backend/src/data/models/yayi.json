@@ -1,0 +1,44 @@
+[
+    {
+        "id": "yayi_13b",
+        "released": "2023-12",
+        "name": "Yayi 13B",
+        "type": "dense",
+        "params": 13,
+        "layers": 40,
+        "kv_heads": 40,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 4096,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/wenge-research/yayi-13b",
+            "ms": "https://modelscope.cn/models/wenge-research/yayi-13b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "yayi_7b",
+        "released": "2023-11",
+        "name": "Yayi 7B",
+        "type": "dense",
+        "params": 7,
+        "layers": 32,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 4096,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/wenge-research/yayi-7b",
+            "ms": "https://modelscope.cn/models/wenge-research/yayi-7b"
+        },
+        "status": "legacy"
+    }
+]

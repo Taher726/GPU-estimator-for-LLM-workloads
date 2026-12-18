@@ -1,0 +1,126 @@
+[
+    {
+        "id": "olmo_1b",
+        "released": "2024-02",
+        "name": "OLMo 1B",
+        "type": "dense",
+        "params": 1,
+        "layers": 16,
+        "kv_heads": 16,
+        "head_dim": 128,
+        "hidden_size": 2048,
+        "max_ctx": 2048,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/allenai/OLMo-1B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "olmo_7b",
+        "released": "2024-02",
+        "name": "OLMo 7B",
+        "type": "dense",
+        "params": 7,
+        "layers": 32,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 2048,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/allenai/OLMo-7B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "olmo2_13b",
+        "released": "2024-11",
+        "name": "OLMo 2 13B",
+        "type": "dense",
+        "params": 13,
+        "layers": 40,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 4096,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/allenai/OLMo-2-1124-13B",
+            "ms": "https://modelscope.cn/models/allenai/OLMo-2-1124-13B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "olmo2_7b",
+        "released": "2024-11",
+        "name": "OLMo 2 7B",
+        "type": "dense",
+        "params": 7,
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 4096,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/allenai/OLMo-2-1124-7B",
+            "ms": "https://modelscope.cn/models/allenai/OLMo-2-1124-7B"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "olmo3_1_32b",
+        "released": "2025-12",
+        "name": "OLMo 3.1 32B",
+        "type": "dense",
+        "params": 32,
+        "layers": 64,
+        "local_layers": 48,
+        "sliding_window": 4096,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "max_ctx": 65536,
+        "tags": [
+            "chat",
+            "reasoning",
+            "coding"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct"
+        },
+        "status": "active"
+    },
+    {
+        "id": "olmo3_7b",
+        "released": "2025-11",
+        "name": "OLMo 3 7B",
+        "type": "dense",
+        "params": 7,
+        "layers": 32,
+        "local_layers": 24,
+        "sliding_window": 4096,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "max_ctx": 65536,
+        "tags": [
+            "chat",
+            "reasoning",
+            "coding"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/allenai/Olmo-3-7B-Instruct"
+        },
+        "status": "active"
+    }
+]

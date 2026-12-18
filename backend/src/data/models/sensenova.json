@@ -1,0 +1,62 @@
+[
+    {
+        "id": "sensenova_loop_9b",
+        "name": "SenseNova-Loop 9B Preview",
+        "type": "dense",
+        "params": 9,
+        "layers": 32,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "linear_attention_layers": 24,
+        "local_layers": 24,
+        "sliding_window": 0,
+        "hidden_size": 4096,
+        "max_ctx": 262144,
+        "vision_encoder_params": 0.4,
+        "vision_seq_tokens": 576,
+        "tags": [
+            "chat",
+            "multilingual",
+            "coding",
+            "vision",
+            "multimodal",
+            "agentic"
+        ],
+        "released": "2026-10",
+        "links": {
+            "hf": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
+            "ms": "https://modelscope.cn/models/sensenova/SenseNova-Loop-9B-Preview"
+        },
+        "status": "active"
+    },
+    {
+        "id": "sensenova_loop_9b_ga",
+        "name": "SenseNova-Loop 9B",
+        "type": "dense",
+        "params": 9,
+        "layers": 32,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "linear_attention_layers": 24,
+        "local_layers": 24,
+        "sliding_window": 0,
+        "hidden_size": 4096,
+        "max_ctx": 524288,
+        "vision_encoder_params": 0.4,
+        "vision_seq_tokens": 576,
+        "tags": [
+            "chat",
+            "multilingual",
+            "coding",
+            "vision",
+            "multimodal",
+            "agentic"
+        ],
+        "released": "2026-11",
+        "links": {
+            "hf": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
+            "ms": "https://modelscope.cn/models/sensenova/SenseNova-Loop-9B"
+        },
+        "status": "active"
+    }
+]

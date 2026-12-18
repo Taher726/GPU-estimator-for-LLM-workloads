@@ -1,0 +1,69 @@
+[
+    {
+        "id": "chatglm_6b",
+        "released": "2023-03",
+        "name": "ChatGLM 6B",
+        "type": "dense",
+        "params": 6,
+        "layers": 28,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "attention_heads": 32,
+        "max_ctx": 2048,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/THUDM/chatglm-6b",
+            "ms": "https://modelscope.cn/models/ZhipuAI/chatglm-6b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "chatglm2_6b",
+        "released": "2023-06",
+        "name": "ChatGLM2 6B",
+        "type": "dense",
+        "params": 6,
+        "layers": 28,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "attention_heads": 32,
+        "max_ctx": 32768,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/THUDM/chatglm2-6b",
+            "ms": "https://modelscope.cn/models/ZhipuAI/chatglm2-6b"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "chatglm3_6b",
+        "released": "2023-10",
+        "name": "ChatGLM3-6B",
+        "type": "dense",
+        "params": 6.2,
+        "layers": 28,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "attention_heads": 32,
+        "max_ctx": 8192,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/THUDM/chatglm3-6b",
+            "ms": "https://modelscope.cn/models/ZhipuAI/chatglm3-6b",
+            "ollama": "https://ollama.com/library/chatglm3"
+        },
+        "status": "legacy"
+    }
+]
