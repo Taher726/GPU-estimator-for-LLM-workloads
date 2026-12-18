@@ -1,0 +1,28 @@
+[
+    {
+        "id": "dbrx",
+        "released": "2024-03",
+        "name": "DBRX 132B",
+        "type": "moe",
+        "params": 132,
+        "active_params": 36,
+        "experts": 16,
+        "experts_per_token": 4,
+        "mla_ratio": null,
+        "layers": 40,
+        "kv_heads": 8,
+        "attention_heads": 48,
+        "head_dim": 128,
+        "vocab_size": 100352,
+        "hidden_size": 6144,
+        "max_ctx": 32768,
+        "tags": [
+            "chat"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/databricks/dbrx-instruct",
+            "ms": "https://modelscope.cn/models/AI-ModelScope/dbrx-instruct"
+        },
+        "status": "legacy"
+    }
+]

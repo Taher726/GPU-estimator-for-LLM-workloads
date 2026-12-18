@@ -1,0 +1,48 @@
+[
+    {
+        "id": "belle_13b",
+        "released": "2023-04",
+        "name": "BELLE 13B",
+        "type": "dense",
+        "params": 13,
+        "layers": 40,
+        "kv_heads": 40,
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "intermediate_size": 13824,
+        "vocab_size": 32000,
+        "max_ctx": 2048,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/BelleGroup/BELLE-LLaMA-13B-2M",
+            "ms": "https://modelscope.cn/models/BelleGroup/BELLE-LLaMA-13B-2M"
+        },
+        "status": "legacy"
+    },
+    {
+        "id": "belle_7b",
+        "released": "2023-04",
+        "name": "BELLE 7B",
+        "type": "dense",
+        "params": 7,
+        "layers": 32,
+        "kv_heads": 32,
+        "head_dim": 128,
+        "hidden_size": 4096,
+        "intermediate_size": 11008,
+        "vocab_size": 32000,
+        "max_ctx": 2048,
+        "tags": [
+            "chat",
+            "multilingual"
+        ],
+        "links": {
+            "hf": "https://huggingface.co/BelleGroup/BELLE-LLaMA-7B-2M",
+            "ms": "https://modelscope.cn/models/BelleGroup/BELLE-LLaMA-7B-2M"
+        },
+        "status": "legacy"
+    }
+]
