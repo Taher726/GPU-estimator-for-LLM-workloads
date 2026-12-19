@@ -10,6 +10,7 @@ sizes from memory.py, token lengths from workload.py.
 """
 from dataclasses import dataclass
 from typing import Callable
+import math
 
 from src.core.calc.hardware import (
     effective_bandwidth_gbs,
@@ -17,7 +18,7 @@ from src.core.calc.hardware import (
     interconnect_latency_s,
     link_kind,
 )
-from src.core.calc.memory import kv_cache_per_token, weights_gb
+from src.core.calc.memory import kv_cache_per_token, kv_shard_factor, weights_gb
 from src.core.calc.workload import avg_decode_seq_len, effective_prompt_len
 from src.core.constants import ACT_BYTES, BYTES_PER_PARAM, GB, MFU
 from src.core.types import ModelSpec, PerfResult, Workload
@@ -64,15 +65,34 @@ def kv_per_token(model: ModelSpec, kv_bytes: float = 2.0) -> float:
                               kv_bytes, model.mla_ratio)
 
 
-def kv_shard_factor(model: ModelSpec, tp: int) -> int:
-    """By how much tensor parallelism divides the KV cache per GPU.
+# --------------------------------------------------------------------------- #
+# Parallelism sizing
+# --------------------------------------------------------------------------- #
+def attention_heads(model) -> int:
+    # MLA models must carry query_heads: hidden_size // head_dim is wrong for them
+    return (getattr(model, "query_heads", None)
+            or getattr(model, "attention_heads", None)
+            or model.hidden_size // model.head_dim)
 
-    KV heads are split across ranks but never below one head per rank, so with
-    tp > kv_heads the cache is duplicated. MLA latents are replicated.
-    """
-    if model.mla_ratio < 1:
-        return 1
-    return max(1, min(tp, model.kv_heads))
+
+def valid_tp_sizes(model, max_gpus: int) -> list[int]:
+    """TP values vLLM can run: heads split evenly, KV heads split or replicated."""
+    heads = attention_heads(model)
+    sizes = []
+    for tp in range(1, max_gpus + 1):
+        if heads % tp:
+            continue
+        if (model.mla_ratio < 1 or model.kv_heads % tp == 0
+                or tp % model.kv_heads == 0):
+            sizes.append(tp)
+    return sizes
+
+
+def replicas_needed(target_tok_s: float, tok_s_per_replica: float) -> int:
+    """Data-parallel copies needed to reach a target throughput."""
+    if target_tok_s <= 0 or tok_s_per_replica <= 0:
+        raise ValueError("throughputs must be > 0")
+    return math.ceil(target_tok_s / tok_s_per_replica)
 
 
 def tp_comm_time_s(model: ModelSpec, gpu: GPU, tp: int, tokens: float) -> float:

@@ -147,6 +147,29 @@ class TestParallelism:
 
 
 # --------------------------------------------------------------------------- #
+# TP sizing and replica scaling
+# --------------------------------------------------------------------------- #
+class TestTpSizesAndReplicas:
+    def test_llama_valid_tp_sizes(self):
+        # 32 attention heads, 8 KV heads -> divisors of both, up to 8 GPUs
+        assert perf.valid_tp_sizes(make_model(), 8) == [1, 2, 4, 8]
+
+    def test_deepseek_like_mla_valid_tp_sizes(self):
+        m = make_model(layers=61, kv_heads=128, mla_ratio=0.0176, query_heads=128)
+        assert perf.valid_tp_sizes(m, 8) == [1, 2, 4, 8]
+
+    def test_replicas_needed_rounds_up(self):
+        assert perf.replicas_needed(1000, 300) == 4
+        assert perf.replicas_needed(600, 300) == 2
+
+    def test_replicas_needed_rejects_non_positive(self):
+        with pytest.raises(ValueError):
+            perf.replicas_needed(0, 300)
+        with pytest.raises(ValueError):
+            perf.replicas_needed(1000, 0)
+
+
+# --------------------------------------------------------------------------- #
 # MoE parameter read
 # --------------------------------------------------------------------------- #
 class TestParamsReadPerStep:
@@ -481,6 +504,12 @@ class TestModelData:
                    and d["id"] != "deepseek_moe_16b"
                    and d.get("mla_ratio") is None]
         assert not missing, f"DeepSeek MoE models without mla_ratio (KV cache will be overestimated): {missing}"
+
+    def test_every_mla_model_declares_query_heads(self):
+        # hidden_size // head_dim is wrong for MLA, so these models must be explicit
+        missing = [d["id"] for d in _all_models()
+                   if d.get("mla_ratio") is not None and "query_heads" not in d]
+        assert not missing, f"MLA models without query_heads: {missing}"
 
     def test_loader_maps_null_mla_ratio_to_one(self):
         from src.data.models.models import MODELS

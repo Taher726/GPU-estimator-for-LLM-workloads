@@ -10,8 +10,15 @@ def kv_cache_per_token(n_layers: int, n_kv_heads: int, head_dim: int,
     # mla_ratio < 1 for MLA models (DeepSeek): the cache is compressed.
     return 2 * n_layers * n_kv_heads * head_dim * kv_bytes * mla_ratio
 
-def kv_cache_gb(concurrent_requests: float, tokens_per_request: float, kv_per_token_bytes: float) -> float:
-    # Total KV cache for all requests running at the same time
+def kv_shard_factor(model, tp: int) -> int:
+    # By how much tensor parallelism divides the KV cache per GPU.
+    # KV heads are split across ranks but never below one head per rank, so with
+    # tp > kv_heads the cache is duplicated. MLA latents are replicated.
+    if model.mla_ratio < 1:
+        return 1
+    return max(1, min(tp, model.kv_heads))
+
+def kv_cache_gb(concurrent_requests: float, tokens_per_request: float, kv_per_token_bytes: float) -> float:    # Total KV cache for all requests running at the same time
     return concurrent_requests * tokens_per_request * kv_per_token_bytes / GB
 
 def overhead_gb(n_gpus: int, per_gpu_gb: float = 3.0) -> float:

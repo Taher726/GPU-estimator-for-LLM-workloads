@@ -19,6 +19,7 @@ class ModelSpec:
     active_params_b: float | None = None   # MoE: parameters used per token
     experts: int = 0           # MoE: number of routed experts
     experts_per_token: int = 0 # MoE: top-k
+    query_heads: int | None = None # attention heads; MLA models must declare it
     mla_ratio: float = 1.0     # < 1 for MLA models (KV compression)
 
     def __post_init__(self) -> None:
@@ -44,6 +45,7 @@ class ModelSpec:
             active_params_b=d.get("active_params"),
             experts=d.get("experts", 0),
             experts_per_token=d.get("experts_per_token", 0),
+            query_heads=d.get("query_heads") or d.get("attention_heads"),
             mla_ratio=d.get("mla_ratio") or 1.0,
         )
 
