@@ -44,7 +44,7 @@ class ModelSpec:
             active_params_b=d.get("active_params"),
             experts=d.get("experts", 0),
             experts_per_token=d.get("experts_per_token", 0),
-            mla_ratio=d.get("mla_ratio", 1.0),
+            mla_ratio=d.get("mla_ratio") or 1.0,
         )
 
 
