@@ -13,15 +13,23 @@ def valid_tp_sizes(model: ModelSpec, max_gpus: int = 8) -> list[int]:
     if max_gpus < 1:
         raise ValueError("max_gpus must be >= 1")
 
-    if model.mla_ratio < 1 and model.head_dim > 0:
-        head_count = max(1, model.hidden_size // model.head_dim)
+    if model.query_heads:
+        q_heads = model.query_heads
+    elif model.head_dim > 0:
+        q_heads = max(1, model.hidden_size // model.head_dim)
     else:
-        head_count = max(1, model.kv_heads)
-
+        q_heads = 1
     sizes: list[int] = []
     tp = 1
     while tp <= max_gpus:
-        if tp == 1 or head_count % tp == 0:
+        q_ok = q_heads % tp == 0
+        if model.mla_ratio < 1:  # MLA: latent cache is replicated, not sharded by head
+            kv_ok = True
+        else:
+            kv_ok = model.kv_heads > 0 and (
+                model.kv_heads % tp == 0 or tp % model.kv_heads == 0
+            )
+        if tp == 1 or (q_ok and kv_ok):
             sizes.append(tp)
         tp *= 2
     return sizes

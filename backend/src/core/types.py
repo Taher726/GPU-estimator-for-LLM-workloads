@@ -18,6 +18,7 @@ class ModelSpec:
     hidden_size: int
     max_ctx: int
     type: str = "dense"        # "dense" | "moe"
+    query_heads: int | None = None
     active_params_b: float | None = None   # MoE: parameters used per token
     experts: int = 0           # MoE: number of routed experts
     experts_per_token: int = 0 # MoE: top-k
@@ -26,6 +27,10 @@ class ModelSpec:
     def __post_init__(self) -> None:
         if self.active_params_b is None:
             object.__setattr__(self, "active_params_b", self.params_b)
+        if self.query_heads is None and self.head_dim > 0:
+            object.__setattr__(
+                self, "query_heads", max(1, self.hidden_size // self.head_dim)
+            )
 
     @property
     def is_moe(self) -> bool:
@@ -43,6 +48,7 @@ class ModelSpec:
             hidden_size=d["hidden_size"],
             max_ctx=d["max_ctx"],
             type=d.get("type", "dense"),
+            query_heads=d.get("attention_heads"),
             active_params_b=d.get("active_params"),
             experts=d.get("experts", 0),
             experts_per_token=d.get("experts_per_token", 0),

@@ -27,6 +27,7 @@ def test_valid_tp_sizes_gqa():
 
 
 def test_valid_tp_sizes_mqa():
+    # MQA (kv_heads=1) with 32 query heads allows TP > 1 via KV replication
     mqa = ModelSpec(
         id="mqa",
         params_b=7.0,
@@ -36,7 +37,34 @@ def test_valid_tp_sizes_mqa():
         hidden_size=4096,
         max_ctx=8192,
     )
-    assert valid_tp_sizes(mqa, max_gpus=8) == [1]
+    assert valid_tp_sizes(mqa, max_gpus=8) == [1, 2, 4, 8]
+
+
+def test_valid_tp_sizes_indivisible_query_heads():
+    odd = ModelSpec(
+        id="odd_heads",
+        params_b=3.0,
+        layers=24,
+        kv_heads=1,
+        head_dim=128,
+        hidden_size=1920,
+        max_ctx=4096,
+        query_heads=15,
+    )
+    assert valid_tp_sizes(odd, max_gpus=8) == [1]
+
+
+def test_valid_tp_sizes_ssm_zero_head_dim():
+    mamba = ModelSpec(
+        id="codestral_mamba_7b",
+        params_b=7.0,
+        layers=64,
+        kv_heads=0,
+        head_dim=0,
+        hidden_size=4096,
+        max_ctx=262144,
+    )
+    assert valid_tp_sizes(mamba, max_gpus=8) == [1]
 
 
 def test_valid_tp_sizes_mla():
@@ -74,5 +102,6 @@ def test_validate_parallelism():
     ok, reason = validate_parallelism(LLAMA_8B, n_gpus=3, tp=2)
     assert not ok and "multiple" in reason
 
-    ok, reason = validate_parallelism(LLAMA_8B, n_gpus=16, tp=16)
+    ok, reason = validate_parallelism(LLAMA_8B, n_gpus=64, tp=64)
     assert not ok and "valid" in reason
+ 
