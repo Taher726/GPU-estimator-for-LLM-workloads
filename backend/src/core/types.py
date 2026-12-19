@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from src.core.constants import BYTES_PER_PARAM, DEFAULT_MAX_NUM_SEQS
+
 
 @dataclass(frozen=True)
 class ModelSpec:
@@ -119,3 +121,70 @@ class ConcurrencyResult:
     saturated: bool                # demand exceeds what max_batch can serve
     iterations: int
     perf: PerfResult | None = None
+
+
+@dataclass(frozen=True)
+class EngineConfig:
+    """Serving engine and precision configuration (e.g. vLLM)."""
+
+    weight_dtype: str = "fp16"
+    kv_dtype: str = "fp16"
+    gpu_memory_utilization: float = 0.9
+    max_num_seqs: int = DEFAULT_MAX_NUM_SEQS
+    per_gpu_overhead_gb: float | None = None
+
+    def __post_init__(self) -> None:
+        if self.weight_dtype not in BYTES_PER_PARAM:
+            raise ValueError(
+                f"Unknown weight_dtype '{self.weight_dtype}'. "
+                f"Options: {list(BYTES_PER_PARAM)}"
+            )
+        if self.kv_dtype not in BYTES_PER_PARAM:
+            raise ValueError(
+                f"Unknown kv_dtype '{self.kv_dtype}'. "
+                f"Options: {list(BYTES_PER_PARAM)}"
+            )
+        if not 0 < self.gpu_memory_utilization <= 1:
+            raise ValueError("gpu_memory_utilization must be in (0, 1]")
+        if self.max_num_seqs < 1:
+            raise ValueError("max_num_seqs must be >= 1")
+        if self.per_gpu_overhead_gb is not None and self.per_gpu_overhead_gb < 0:
+            raise ValueError("per_gpu_overhead_gb must be >= 0")
+
+
+@dataclass(frozen=True)
+class MemoryResult:
+    """Per-GPU VRAM accounting and KV cache capacity."""
+
+    weights_per_gpu_gb: float
+    kv_cache_per_gpu_gb: float
+    overhead_per_gpu_gb: float
+    used_per_gpu_gb: float
+    usable_per_gpu_gb: float
+    free_per_gpu_gb: float
+    fits: bool
+    max_concurrent_seqs: int
+    kv_bytes_per_token: float
+
+
+@dataclass(frozen=True)
+class Estimate:
+    """Full verdict for one (model, gpu, parallelism, engine, workload) setup."""
+
+    model_id: str
+    gpu_id: str
+    n_gpus: int
+    tp: int
+    dp: int
+    weight_dtype: str
+    kv_dtype: str
+    valid: bool
+    invalid_reason: str | None = None
+    concurrency: ConcurrencyResult | None = None
+    memory: MemoryResult | None = None
+    perf: PerfResult | None = None
+    fits: bool = False
+    meets_slo: bool = False
+    slo_violations: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    cost_per_hour: float | None = None
