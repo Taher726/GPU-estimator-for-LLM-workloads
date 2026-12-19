@@ -62,6 +62,19 @@ export interface EstimateRequest {
   engine?: EngineConfig;
 }
 
+export interface InventoryGpu {
+  gpu_id: string;
+  quantity: number;
+}
+
+export interface InventoryRequest {
+  model_id: string;
+  dtype: string;
+  inventory: InventoryGpu[];
+  workload: Workload;
+  engine?: EngineConfig;
+}
+
 export interface MemoryBreakdown {
   usable_gb: number;
   weights_gb: number;
@@ -93,13 +106,38 @@ export interface EstimateResponse {
   slo_problems: string[];
 }
 
+export interface DeploymentOption {
+  rank: number;
+  gpu_id: string;
+  gpu_name: string;
+  n_gpus: number;
+  tp: number;
+  estimate: EstimateResponse;
+  performance_score: number;
+  reason: string;
+}
+
+export interface InventoryEstimateResponse {
+  options: DeploymentOption[];
+}
+
 export interface FormData {
+  // Mode
+  mode: 'single' | 'inventory';
+  
   // Required
   model_id: string;
   dtype: string;
+  
+  // Single GPU mode
   gpu_id: string;
   n_gpus: number;
   tp: number;
+  
+  // Inventory mode
+  inventory: InventoryGpu[];
+  
+  // Workload
   input_tokens: number;
   output_tokens: number;
   traffic_mode: TrafficMode;

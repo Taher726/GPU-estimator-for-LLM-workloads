@@ -1,5 +1,13 @@
 // Real API client for the backend
-import { Model, GPU, Dtype, EstimateRequest, EstimateResponse } from './types';
+import { 
+  Model, 
+  GPU, 
+  Dtype, 
+  EstimateRequest, 
+  EstimateResponse,
+  InventoryRequest,
+  InventoryEstimateResponse 
+} from './types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
@@ -49,6 +57,13 @@ export async function getValidTP(modelId: string, maxGpus: number): Promise<numb
 
 export async function postEstimate(request: EstimateRequest): Promise<EstimateResponse> {
   return fetchJson<EstimateResponse>('/estimate', {
+    method: 'POST',
+    body: JSON.stringify(request),
+  });
+}
+
+export async function postInventoryEstimate(request: InventoryRequest): Promise<InventoryEstimateResponse> {
+  return fetchJson<InventoryEstimateResponse>('/estimate-inventory', {
     method: 'POST',
     body: JSON.stringify(request),
   });

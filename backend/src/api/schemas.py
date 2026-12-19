@@ -49,6 +49,19 @@ class EstimateRequest(BaseModel):
     engine: Optional[EngineIn] = None
 
 
+class InventoryGpu(BaseModel):
+    gpu_id: str = Field(min_length=1)
+    quantity: int = Field(gt=0)
+
+
+class InventoryRequest(BaseModel):
+    model_id: str = Field(min_length=1)
+    dtype: str = Field(min_length=1)
+    inventory: list[InventoryGpu] = Field(min_length=1)
+    workload: WorkloadIn
+    engine: Optional[EngineIn] = None
+
+
 # --------------------------------------------------------------------------- #
 # Responses
 # --------------------------------------------------------------------------- #
@@ -81,6 +94,21 @@ class EstimateOut(BaseModel):
     errors: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     slo_problems: list[str] = Field(default_factory=list)
+
+
+class DeploymentOption(BaseModel):
+    rank: int
+    gpu_id: str
+    gpu_name: str
+    n_gpus: int
+    tp: int
+    estimate: EstimateOut
+    performance_score: float
+    reason: str
+
+
+class InventoryEstimateOut(BaseModel):
+    options: list[DeploymentOption]
 
 
 class ModelOut(BaseModel):

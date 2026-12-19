@@ -8,8 +8,20 @@ import DeploymentSummary from '@/components/deployment-summary';
 import PerformanceMetrics from '@/components/performance-metrics';
 import StatusMessages from '@/components/status-messages';
 import Navbar from '@/components/navbar';
-import { FormData, Model, GPU, Dtype, EstimateRequest, EstimateResponse, TrafficMode } from '@/lib/types';
-import { getModels, getGPUs, getDtypes, getValidTP, postEstimate } from '@/lib/api-client';
+import { 
+  FormData, 
+  Model, 
+  GPU, 
+  Dtype, 
+  EstimateRequest, 
+  EstimateResponse, 
+  TrafficMode,
+  InventoryRequest,
+  InventoryEstimateResponse 
+} from '@/lib/types';
+import { getModels, getGPUs, getDtypes, getValidTP, postEstimate, postInventoryEstimate } from '@/lib/api-client';
+import InventorySelector from '@/components/inventory-selector';
+import DeploymentOptions from '@/components/deployment-options';
 
 export default function Home() {
   // State for catalogs
@@ -22,11 +34,13 @@ export default function Home() {
 
   // Form state
   const [formData, setFormData] = useState<FormData>({
+    mode: 'single',
     model_id: '',
     dtype: '',
     gpu_id: '',
     n_gpus: 1,
     tp: 1,
+    inventory: [],
     input_tokens: 1000,
     output_tokens: 500,
     traffic_mode: 'users',
@@ -41,6 +55,7 @@ export default function Home() {
   // UI state
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [result, setResult] = useState<EstimateResponse | null>(null);
+  const [inventoryResult, setInventoryResult] = useState<InventoryEstimateResponse | null>(null);
   const [validTPValues, setValidTPValues] = useState<number[]>([1]);
 
   // Load catalogs on mount
@@ -66,10 +81,10 @@ export default function Home() {
     loadCatalogs();
   }, []);
 
-  // Update valid TP values when model or n_gpus changes
+  // Update valid TP values when model or n_gpus changes (only for single mode)
   useEffect(() => {
     async function updateValidTP() {
-      if (formData.model_id && formData.n_gpus > 0) {
+      if (formData.mode === 'single' && formData.model_id && formData.n_gpus > 0) {
         try {
           const validTPs = await getValidTP(formData.model_id, formData.n_gpus);
           setValidTPValues(validTPs);
@@ -87,14 +102,18 @@ export default function Home() {
       }
     }
     updateValidTP();
-  }, [formData.model_id, formData.n_gpus]);
+  }, [formData.mode, formData.model_id, formData.n_gpus]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validation
-    if (!formData.model_id || !formData.dtype || !formData.gpu_id) {
-      alert('Please fill in all required fields');
+    // Clear previous results
+    setResult(null);
+    setInventoryResult(null);
+    
+    // Common validation
+    if (!formData.model_id || !formData.dtype) {
+      alert('Please select model and quantization');
       return;
     }
 
@@ -108,56 +127,94 @@ export default function Home() {
       return;
     }
 
-    if (formData.n_gpus % formData.tp !== 0) {
-      alert('TP must divide the number of GPUs evenly');
-      return;
+    // Mode-specific validation
+    if (formData.mode === 'single') {
+      if (!formData.gpu_id) {
+        alert('Please select a GPU');
+        return;
+      }
+      if (formData.n_gpus % formData.tp !== 0) {
+        alert('TP must divide the number of GPUs evenly');
+        return;
+      }
+    } else {
+      if (formData.inventory.length === 0) {
+        alert('Please add GPUs to your inventory');
+        return;
+      }
     }
 
     setEstimating(true);
 
     try {
-      // Build request
-      const request: EstimateRequest = {
-        model_id: formData.model_id,
-        dtype: formData.dtype,
-        gpu_id: formData.gpu_id,
-        n_gpus: formData.n_gpus,
-        tp: formData.tp,
-        workload: formData.traffic_mode === 'users' 
-          ? {
-              input_tokens: formData.input_tokens,
-              output_tokens: formData.output_tokens,
-              users: formData.users!,
-              active_ratio: formData.active_ratio!,
-              ttft_target_s: formData.ttft_target_s,
-              tpot_target_s: formData.tpot_target_s,
-              prefix_hit_rate: formData.prefix_hit_rate,
-            }
-          : {
-              input_tokens: formData.input_tokens,
-              output_tokens: formData.output_tokens,
-              rps: formData.rps!,
-              ttft_target_s: formData.ttft_target_s,
-              tpot_target_s: formData.tpot_target_s,
-              prefix_hit_rate: formData.prefix_hit_rate,
-            },
-        engine: showAdvanced ? {
-          kv_bytes: formData.kv_bytes,
-          gpu_memory_utilization: formData.gpu_memory_utilization,
-          per_gpu_overhead_gb: formData.per_gpu_overhead_gb,
-          max_num_seqs: formData.max_num_seqs,
-        } : undefined,
-      };
+      // Build workload (common to both modes)
+      const workload = formData.traffic_mode === 'users' 
+        ? {
+            input_tokens: formData.input_tokens,
+            output_tokens: formData.output_tokens,
+            users: formData.users!,
+            active_ratio: formData.active_ratio!,
+            ttft_target_s: formData.ttft_target_s,
+            tpot_target_s: formData.tpot_target_s,
+            prefix_hit_rate: formData.prefix_hit_rate,
+          }
+        : {
+            input_tokens: formData.input_tokens,
+            output_tokens: formData.output_tokens,
+            rps: formData.rps!,
+            ttft_target_s: formData.ttft_target_s,
+            tpot_target_s: formData.tpot_target_s,
+            prefix_hit_rate: formData.prefix_hit_rate,
+          };
 
-      console.log('=== ESTIMATE REQUEST ===');
-      console.log(JSON.stringify(request, null, 2));
+      const engine = showAdvanced ? {
+        kv_bytes: formData.kv_bytes,
+        gpu_memory_utilization: formData.gpu_memory_utilization,
+        per_gpu_overhead_gb: formData.per_gpu_overhead_gb,
+        max_num_seqs: formData.max_num_seqs,
+      } : undefined;
 
-      const response = await postEstimate(request);
-      
-      console.log('=== ESTIMATE RESPONSE ===');
-      console.log(JSON.stringify(response, null, 2));
-      
-      setResult(response);
+      if (formData.mode === 'single') {
+        // Single GPU mode
+        const request: EstimateRequest = {
+          model_id: formData.model_id,
+          dtype: formData.dtype,
+          gpu_id: formData.gpu_id,
+          n_gpus: formData.n_gpus,
+          tp: formData.tp,
+          workload,
+          engine,
+        };
+
+        console.log('=== ESTIMATE REQUEST ===');
+        console.log(JSON.stringify(request, null, 2));
+
+        const response = await postEstimate(request);
+        
+        console.log('=== ESTIMATE RESPONSE ===');
+        console.log(JSON.stringify(response, null, 2));
+        
+        setResult(response);
+      } else {
+        // Inventory mode
+        const request: InventoryRequest = {
+          model_id: formData.model_id,
+          dtype: formData.dtype,
+          inventory: formData.inventory,
+          workload,
+          engine,
+        };
+
+        console.log('=== INVENTORY ESTIMATE REQUEST ===');
+        console.log(JSON.stringify(request, null, 2));
+
+        const response = await postInventoryEstimate(request);
+        
+        console.log('=== INVENTORY ESTIMATE RESPONSE ===');
+        console.log(JSON.stringify(response, null, 2));
+        
+        setInventoryResult(response);
+      }
       
       // Scroll to results
       setTimeout(() => {
@@ -208,6 +265,41 @@ export default function Home() {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Mode Toggle */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                Configuration Mode
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, mode: 'single' })}
+                  disabled={estimating}
+                  className={`px-4 py-3 rounded-md text-sm font-medium transition-colors border ${
+                    formData.mode === 'single'
+                      ? 'bg-blue-600 dark:bg-blue-500 text-white border-blue-600 dark:border-blue-500'
+                      : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600'
+                  } disabled:opacity-50 disabled:cursor-not-allowed`}
+                >
+                  <div className="font-semibold">Single GPU Type</div>
+                  <div className="text-xs mt-1 opacity-80">Configure one GPU model</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, mode: 'inventory' })}
+                  disabled={estimating}
+                  className={`px-4 py-3 rounded-md text-sm font-medium transition-colors border ${
+                    formData.mode === 'inventory'
+                      ? 'bg-blue-600 dark:bg-blue-500 text-white border-blue-600 dark:border-blue-500'
+                      : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600'
+                  } disabled:opacity-50 disabled:cursor-not-allowed`}
+                >
+                  <div className="font-semibold">GPU Inventory</div>
+                  <div className="text-xs mt-1 opacity-80">Multiple GPU types</div>
+                </button>
+              </div>
+            </div>
+
             {/* Model & Quantization Container */}
             <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700 space-y-4">
               <ModelSelector
@@ -257,40 +349,52 @@ export default function Home() {
             </div>
 
             {/* GPU Configuration Container */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
-              <GPUSelector
-                gpus={gpus}
-                value={formData.gpu_id}
-                count={formData.n_gpus}
-                onGpuChange={(gpu_id) => setFormData({ ...formData, gpu_id })}
-                onCountChange={(n_gpus) => setFormData({ ...formData, n_gpus })}
-                disabled={estimating}
-              />
-            </div>
+            {formData.mode === 'single' ? (
+              <>
+                <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                  <GPUSelector
+                    gpus={gpus}
+                    value={formData.gpu_id}
+                    count={formData.n_gpus}
+                    onGpuChange={(gpu_id) => setFormData({ ...formData, gpu_id })}
+                    onCountChange={(n_gpus) => setFormData({ ...formData, n_gpus })}
+                    disabled={estimating}
+                  />
+                </div>
 
-            {/* Tensor Parallelism Container */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Tensor Parallelism (TP) <span className="text-red-500">*</span>
-                </label>
-                <select
-                  value={formData.tp}
-                  onChange={(e) => setFormData({ ...formData, tp: parseInt(e.target.value) })}
-                  disabled={estimating || !formData.model_id}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed dark:bg-gray-800 dark:border-gray-700 dark:text-white"
-                >
-                  {validTPValues.map((tp) => (
-                    <option key={tp} value={tp}>
-                      {tp}
-                    </option>
-                  ))}
-                </select>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
-                  How many GPUs share one copy of the model
-                </p>
+                {/* Tensor Parallelism Container */}
+                <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Tensor Parallelism (TP) <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                      value={formData.tp}
+                      onChange={(e) => setFormData({ ...formData, tp: parseInt(e.target.value) })}
+                      disabled={estimating || !formData.model_id}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed dark:bg-gray-800 dark:border-gray-700 dark:text-white"
+                    >
+                      {validTPValues.map((tp) => (
+                        <option key={tp} value={tp}>
+                          {tp}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      How many GPUs share one copy of the model
+                    </p>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                <InventorySelector
+                  gpus={gpus}
+                  inventory={formData.inventory}
+                  onChange={(inventory) => setFormData({ ...formData, inventory })}
+                />
               </div>
-            </div>
+            )}
 
             {/* Token Configuration Container */}
             <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
@@ -579,7 +683,7 @@ export default function Home() {
             <div className="pt-4">
               <button
                 type="submit"
-                disabled={estimating || !formData.model_id || !formData.dtype || !formData.gpu_id}
+                disabled={estimating || !formData.model_id || !formData.dtype || (formData.mode === 'single' ? !formData.gpu_id : formData.inventory.length === 0)}
                 className="w-full px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
               >
                 {estimating ? (
@@ -588,10 +692,10 @@ export default function Home() {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Estimating...
+                    {formData.mode === 'inventory' ? 'Analyzing Options...' : 'Estimating...'}
                   </span>
                 ) : (
-                  'Calculate Estimate'
+                  formData.mode === 'inventory' ? 'Find Best Options' : 'Calculate Estimate'
                 )}
               </button>
             </div>
@@ -612,11 +716,16 @@ export default function Home() {
             </p>
           </div>
           {/* Results */}
-          {result ? (
+          {inventoryResult ? (
             <div id="results" className="space-y-8">
-              {/* Deployment Summary */}
-              <DeploymentSummary result={result} />
-
+              <DeploymentOptions 
+                options={inventoryResult.options}
+                gpus={gpus}
+                modelName={models.find(m => m.id === formData.model_id)?.id || formData.model_id}
+              />
+            </div>
+          ) : result ? (
+            <div id="results" className="space-y-8">
               {/* Status Messages - Errors first */}
               {!result.valid && (
                 <StatusMessages
@@ -635,13 +744,16 @@ export default function Home() {
                 />
               )}
 
-              {/* Performance Metrics - only if fits */}
+              {/* Deployment Summary - Full Width */}
+              <DeploymentSummary 
+                result={result}
+                modelName={models.find(m => m.id === formData.model_id)?.id || formData.model_id}
+                gpuName={gpus.find(g => g.id === formData.gpu_id)?.name || 'GPU'}
+              />
+
+              {/* Performance Metrics - Full Width */}
               {result.fits && (
-                <PerformanceMetrics 
-                  result={result} 
-                  ttftTarget={formData.ttft_target_s}
-                  tpotTarget={formData.tpot_target_s}
-                />
+                <PerformanceMetrics result={result} />
               )}
 
               {/* Status Messages - Warnings and SLO problems */}
@@ -663,7 +775,10 @@ export default function Home() {
                   No Configuration
                 </h3>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Configure deployment parameters and calculate estimate
+                  {formData.mode === 'inventory' 
+                    ? 'Add GPUs to inventory and find the best deployment options'
+                    : 'Configure deployment parameters and calculate estimate'
+                  }
                 </p>
               </div>
             </div>
