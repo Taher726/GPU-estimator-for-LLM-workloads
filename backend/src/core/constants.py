@@ -26,3 +26,6 @@ DEFAULT_MAX_NUM_SEQS = 256
 
 # Queueing: utilisation is clipped here so the 1/(1-rho) factor stays finite.
 MAX_UTILISATION = 0.95
+
+NVLINK_LINK_EFFICIENCY = 0.65
+PCIE_BW_GBS = 24.0   # effective, per direction
