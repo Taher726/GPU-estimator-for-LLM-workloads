@@ -12,7 +12,8 @@
     "int8": 838.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 575
+    "tdp": 575,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5090d",
@@ -27,7 +28,8 @@
     "int8": 838.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 575
+    "tdp": 575,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5090d_v2",
@@ -42,7 +44,8 @@
     "int8": 838.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 575
+    "tdp": 575,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5080",
@@ -57,7 +60,8 @@
     "int8": 450.2,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 360
+    "tdp": 360,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5070ti",
@@ -72,7 +76,8 @@
     "int8": 351.5,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5070",
@@ -87,7 +92,8 @@
     "int8": 246.9,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 250
+    "tdp": 250,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5060ti_16g",
@@ -102,7 +108,8 @@
     "int8": 189.6,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 180
+    "tdp": 180,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5060ti_8g",
@@ -117,7 +124,8 @@
     "int8": 189.6,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 180
+    "tdp": 180,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5060",
@@ -132,7 +140,8 @@
     "int8": 153.4,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 145
+    "tdp": 145,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5050",
@@ -147,7 +156,8 @@
     "int8": 105.3,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 130
+    "tdp": 130,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4090",
@@ -162,7 +172,8 @@
     "int8": 660.6,
     "int4": 1321.2,
     "nvlink_bw": null,
-    "tdp": 450
+    "tdp": 450,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4090d",
@@ -177,7 +188,8 @@
     "int8": 588.3,
     "int4": 1176.6,
     "nvlink_bw": null,
-    "tdp": 425
+    "tdp": 425,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4080super",
@@ -192,7 +204,8 @@
     "int8": 417.8,
     "int4": 835.6,
     "nvlink_bw": null,
-    "tdp": 320
+    "tdp": 320,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4080",
@@ -207,7 +220,8 @@
     "int8": 389.9,
     "int4": 779.8,
     "nvlink_bw": null,
-    "tdp": 320
+    "tdp": 320,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4070tisuper",
@@ -222,7 +236,8 @@
     "int8": 352.8,
     "int4": 705.6,
     "nvlink_bw": null,
-    "tdp": 285
+    "tdp": 285,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4070ti",
@@ -237,7 +252,8 @@
     "int8": 320.7,
     "int4": 641.4,
     "nvlink_bw": null,
-    "tdp": 285
+    "tdp": 285,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4070super",
@@ -252,7 +268,8 @@
     "int8": 283.9,
     "int4": 567.7,
     "nvlink_bw": null,
-    "tdp": 220
+    "tdp": 220,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4070",
@@ -267,7 +284,8 @@
     "int8": 233.2,
     "int4": 466.4,
     "nvlink_bw": null,
-    "tdp": 200
+    "tdp": 200,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4070_gddr6",
@@ -282,7 +300,8 @@
     "int8": 233.2,
     "int4": 466.4,
     "nvlink_bw": null,
-    "tdp": 200
+    "tdp": 200,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4060ti_16g",
@@ -297,7 +316,8 @@
     "int8": 176.5,
     "int4": 353.0,
     "nvlink_bw": null,
-    "tdp": 165
+    "tdp": 165,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4060ti_8g",
@@ -312,7 +332,8 @@
     "int8": 176.5,
     "int4": 353.0,
     "nvlink_bw": null,
-    "tdp": 160
+    "tdp": 160,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4060",
@@ -327,7 +348,8 @@
     "int8": 120.9,
     "int4": 241.8,
     "nvlink_bw": null,
-    "tdp": 115
+    "tdp": 115,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3090ti",
@@ -342,7 +364,8 @@
     "int8": 320.0,
     "int4": 640.0,
     "nvlink_bw": null,
-    "tdp": 450
+    "tdp": 450,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3090",
@@ -357,7 +380,8 @@
     "int8": 284.0,
     "int4": 568.0,
     "nvlink_bw": 112.5,
-    "tdp": 350
+    "tdp": 350,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3080ti",
@@ -372,7 +396,8 @@
     "int8": 272.8,
     "int4": 545.6,
     "nvlink_bw": null,
-    "tdp": 350
+    "tdp": 350,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3080_12g",
@@ -387,7 +412,8 @@
     "int8": 245.2,
     "int4": 490.4,
     "nvlink_bw": null,
-    "tdp": 350
+    "tdp": 350,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3080",
@@ -402,7 +428,8 @@
     "int8": 238.1,
     "int4": 476.2,
     "nvlink_bw": null,
-    "tdp": 320
+    "tdp": 320,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3070ti",
@@ -417,7 +444,8 @@
     "int8": 174.0,
     "int4": 348.0,
     "nvlink_bw": null,
-    "tdp": 290
+    "tdp": 290,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3070",
@@ -432,7 +460,8 @@
     "int8": 162.6,
     "int4": 325.2,
     "nvlink_bw": null,
-    "tdp": 220
+    "tdp": 220,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3060ti",
@@ -447,7 +476,8 @@
     "int8": 129.6,
     "int4": 259.2,
     "nvlink_bw": null,
-    "tdp": 200
+    "tdp": 200,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3060ti_gddr6x",
@@ -462,7 +492,8 @@
     "int8": 129.6,
     "int4": 259.2,
     "nvlink_bw": null,
-    "tdp": 200
+    "tdp": 200,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3060",
@@ -477,7 +508,8 @@
     "int8": 101.9,
     "int4": 203.8,
     "nvlink_bw": null,
-    "tdp": 170
+    "tdp": 170,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3060_8g",
@@ -492,7 +524,8 @@
     "int8": 101.9,
     "int4": 203.8,
     "nvlink_bw": null,
-    "tdp": 170
+    "tdp": 170,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3050",
@@ -507,7 +540,8 @@
     "int8": 72.8,
     "int4": 145.7,
     "nvlink_bw": null,
-    "tdp": 130
+    "tdp": 130,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3050_6g",
@@ -522,7 +556,8 @@
     "int8": 54.2,
     "int4": 108.4,
     "nvlink_bw": null,
-    "tdp": 70
+    "tdp": 70,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2080ti",
@@ -537,7 +572,8 @@
     "int8": 215.2,
     "int4": 430.4,
     "nvlink_bw": 100,
-    "tdp": 250
+    "tdp": 250,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2080super",
@@ -552,7 +588,8 @@
     "int8": 178.4,
     "int4": 356.8,
     "nvlink_bw": null,
-    "tdp": 250
+    "tdp": 250,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2080",
@@ -567,7 +604,8 @@
     "int8": 161.1,
     "int4": 322.2,
     "nvlink_bw": null,
-    "tdp": 215
+    "tdp": 215,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2070super",
@@ -582,7 +620,8 @@
     "int8": 145.0,
     "int4": 290.0,
     "nvlink_bw": null,
-    "tdp": 215
+    "tdp": 215,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2070",
@@ -597,7 +636,8 @@
     "int8": 119.4,
     "int4": 238.9,
     "nvlink_bw": null,
-    "tdp": 175
+    "tdp": 175,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2060super",
@@ -612,7 +652,8 @@
     "int8": 114.9,
     "int4": 229.8,
     "nvlink_bw": null,
-    "tdp": 175
+    "tdp": 175,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2060_12g",
@@ -627,7 +668,8 @@
     "int8": 114.9,
     "int4": 229.8,
     "nvlink_bw": null,
-    "tdp": 184
+    "tdp": 184,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2060",
@@ -642,7 +684,8 @@
     "int8": 103.2,
     "int4": 206.4,
     "nvlink_bw": null,
-    "tdp": 160
+    "tdp": 160,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "titan_rtx",
@@ -657,7 +700,8 @@
     "int8": 261.0,
     "int4": 522.0,
     "nvlink_bw": 100,
-    "tdp": 280
+    "tdp": 280,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5090_laptop",
@@ -672,7 +716,8 @@
     "int8": 362.8,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5080_laptop",
@@ -687,7 +732,8 @@
     "int8": 281.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5070ti_laptop",
@@ -702,7 +748,8 @@
     "int8": 209.1,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 115
+    "tdp": 115,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5070_laptop_12g",
@@ -717,7 +764,8 @@
     "int8": 173.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 100
+    "tdp": 100,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5070_laptop_8g",
@@ -732,7 +780,8 @@
     "int8": 173.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 100
+    "tdp": 100,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5060_laptop",
@@ -747,7 +796,8 @@
     "int8": 132.9,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 100
+    "tdp": 100,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx5050_laptop",
@@ -762,7 +812,8 @@
     "int8": 109.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 100
+    "tdp": 100,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4090_laptop",
@@ -777,7 +828,8 @@
     "int8": 317.5,
     "int4": 635.0,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4080_laptop",
@@ -792,7 +844,8 @@
     "int8": 270.8,
     "int4": 541.6,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4070_laptop",
@@ -807,7 +860,8 @@
     "int8": 160.4,
     "int4": 320.7,
     "nvlink_bw": null,
-    "tdp": 115
+    "tdp": 115,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4060_laptop",
@@ -822,7 +876,8 @@
     "int8": 116.5,
     "int4": 233.0,
     "nvlink_bw": null,
-    "tdp": 115
+    "tdp": 115,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx4050_laptop",
@@ -837,7 +892,8 @@
     "int8": 97.1,
     "int4": 194.1,
     "nvlink_bw": null,
-    "tdp": 115
+    "tdp": 115,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3080ti_laptop",
@@ -852,7 +908,8 @@
     "int8": 188.8,
     "int4": 377.6,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3080_laptop",
@@ -867,7 +924,8 @@
     "int8": 168.1,
     "int4": 336.2,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3080_laptop_8g",
@@ -882,7 +940,8 @@
     "int8": 168.1,
     "int4": 336.2,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3070ti_laptop",
@@ -897,7 +956,8 @@
     "int8": 139.9,
     "int4": 279.8,
     "nvlink_bw": null,
-    "tdp": 125
+    "tdp": 125,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3070_laptop",
@@ -912,7 +972,8 @@
     "int8": 132.7,
     "int4": 265.4,
     "nvlink_bw": null,
-    "tdp": 125
+    "tdp": 125,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3060_laptop",
@@ -927,7 +988,8 @@
     "int8": 104.6,
     "int4": 209.2,
     "nvlink_bw": null,
-    "tdp": 115
+    "tdp": 115,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3050ti_laptop",
@@ -942,7 +1004,8 @@
     "int8": 69.4,
     "int4": 138.9,
     "nvlink_bw": null,
-    "tdp": 80
+    "tdp": 80,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx3050_laptop",
@@ -957,7 +1020,8 @@
     "int8": 57.0,
     "int4": 114.0,
     "nvlink_bw": null,
-    "tdp": 80
+    "tdp": 80,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2080super_laptop",
@@ -972,7 +1036,8 @@
     "int8": 153.3,
     "int4": 306.7,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2080_laptop",
@@ -987,7 +1052,8 @@
     "int8": 149.8,
     "int4": 299.5,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2070super_laptop",
@@ -1002,7 +1068,8 @@
     "int8": 113.0,
     "int4": 226.1,
     "nvlink_bw": null,
-    "tdp": 115
+    "tdp": 115,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2070_laptop",
@@ -1017,7 +1084,8 @@
     "int8": 106.2,
     "int4": 212.3,
     "nvlink_bw": null,
-    "tdp": 115
+    "tdp": 115,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2060_laptop",
@@ -1032,7 +1100,8 @@
     "int8": 73.7,
     "int4": 147.5,
     "nvlink_bw": null,
-    "tdp": 115
+    "tdp": 115,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx2050_laptop",
@@ -1047,7 +1116,8 @@
     "int8": 48.4,
     "int4": 96.8,
     "nvlink_bw": null,
-    "tdp": 45
+    "tdp": 45,
+    "img": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/support/warranty/_jcr_content/root/responsivegrid/nv_container_103187363/nv_container/nv_teaser_copy.coreimg.jpeg/1784126828684/gf-5090-1920x1080.jpeg"
   },
   {
     "id": "rtx_pro_5500",
@@ -1062,7 +1132,8 @@
     "int8": 840.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 600
+    "tdp": 600,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_pro_6000_we",
@@ -1077,7 +1148,8 @@
     "int8": 1007.6,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 600
+    "tdp": 600,
+    "img": "https://files.pccasegear.com/images/900-5G144-2500-000-thumb.jpg"
   },
   {
     "id": "rtx_pro_6000_maxq",
@@ -1092,7 +1164,8 @@
     "int8": 880.8,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_pro_5000_72g",
@@ -1107,7 +1180,8 @@
     "int8": 589.5,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_pro_5000_48g",
@@ -1122,7 +1196,8 @@
     "int8": 589.5,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_pro_4500",
@@ -1137,7 +1212,8 @@
     "int8": 439.5,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 200
+    "tdp": 200,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_pro_4000",
@@ -1152,7 +1228,8 @@
     "int8": 375.2,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 145
+    "tdp": 145,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_pro_4000_sff",
@@ -1167,7 +1244,8 @@
     "int8": 192.4,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 70
+    "tdp": 70,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_pro_2000",
@@ -1182,7 +1260,8 @@
     "int8": 136.3,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 70
+    "tdp": 70,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_6000_ada",
@@ -1197,7 +1276,8 @@
     "int8": 728.5,
     "int4": 1457.0,
     "nvlink_bw": null,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_5880_ada",
@@ -1212,7 +1292,8 @@
     "int8": 1108.8,
     "int4": 2217.6,
     "nvlink_bw": null,
-    "tdp": 285
+    "tdp": 285,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_5000_ada",
@@ -1227,7 +1308,8 @@
     "int8": 1044.8,
     "int4": 2089.6,
     "nvlink_bw": null,
-    "tdp": 250
+    "tdp": 250,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_4500_ada",
@@ -1242,7 +1324,8 @@
     "int8": 633.6,
     "int4": 1267.2,
     "nvlink_bw": null,
-    "tdp": 210
+    "tdp": 210,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_4000_ada",
@@ -1257,7 +1340,8 @@
     "int8": 427.2,
     "int4": 854.4,
     "nvlink_bw": null,
-    "tdp": 130
+    "tdp": 130,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_4000_sff_ada",
@@ -1272,7 +1356,8 @@
     "int8": 306.7,
     "int4": 613.4,
     "nvlink_bw": null,
-    "tdp": 70
+    "tdp": 70,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_2000e_ada",
@@ -1287,7 +1372,8 @@
     "int8": 142.4,
     "int4": 284.8,
     "nvlink_bw": null,
-    "tdp": 50
+    "tdp": 50,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_2000_ada",
@@ -1302,7 +1388,8 @@
     "int8": 191.9,
     "int4": 383.8,
     "nvlink_bw": null,
-    "tdp": 70
+    "tdp": 70,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_a6000",
@@ -1317,7 +1404,8 @@
     "int8": 309.7,
     "int4": 619.4,
     "nvlink_bw": 112.5,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_a5500",
@@ -1332,7 +1420,8 @@
     "int8": 272.8,
     "int4": 545.6,
     "nvlink_bw": 112.5,
-    "tdp": 230
+    "tdp": 230,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_a5000",
@@ -1347,7 +1436,8 @@
     "int8": 222.4,
     "int4": 444.8,
     "nvlink_bw": 112.5,
-    "tdp": 230
+    "tdp": 230,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_a4500",
@@ -1362,7 +1452,8 @@
     "int8": 189.6,
     "int4": 379.2,
     "nvlink_bw": 112.5,
-    "tdp": 200
+    "tdp": 200,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_a4000",
@@ -1377,7 +1468,8 @@
     "int8": 153.6,
     "int4": 307.2,
     "nvlink_bw": null,
-    "tdp": 140
+    "tdp": 140,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_a2000_12g",
@@ -1392,7 +1484,8 @@
     "int8": 64.0,
     "int4": 128.0,
     "nvlink_bw": null,
-    "tdp": 70
+    "tdp": 70,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_a2000_6g",
@@ -1407,7 +1500,8 @@
     "int8": 64.0,
     "int4": 128.0,
     "nvlink_bw": null,
-    "tdp": 70
+    "tdp": 70,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_a1000",
@@ -1422,7 +1516,8 @@
     "int8": 53.9,
     "int4": 107.8,
     "nvlink_bw": null,
-    "tdp": 50
+    "tdp": 50,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rtx_a400",
@@ -1437,7 +1532,8 @@
     "int8": 21.65,
     "int4": 43.3,
     "nvlink_bw": null,
-    "tdp": 50
+    "tdp": 50,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "quadro_rtx_8000",
@@ -1452,7 +1548,8 @@
     "int8": 261.0,
     "int4": 522.0,
     "nvlink_bw": 100,
-    "tdp": 260
+    "tdp": 260,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "quadro_rtx_6000",
@@ -1467,7 +1564,8 @@
     "int8": 261.0,
     "int4": 522.0,
     "nvlink_bw": 100,
-    "tdp": 260
+    "tdp": 260,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "quadro_rtx_5000",
@@ -1482,7 +1580,8 @@
     "int8": 178.4,
     "int4": 356.8,
     "nvlink_bw": 50,
-    "tdp": 230
+    "tdp": 230,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "quadro_rtx_4000",
@@ -1497,7 +1596,8 @@
     "int8": 113.9,
     "int4": 227.8,
     "nvlink_bw": null,
-    "tdp": 160
+    "tdp": 160,
+    "img": "https://www.tekwind.co.jp/resources/products_images/17272/f6533d492c7d36567f9d2ab94d19fa7dc382d5ba_l.png"
   },
   {
     "id": "rubin_r100",
@@ -1512,7 +1612,8 @@
     "int8": null,
     "int4": null,
     "nvlink_bw": 3000,
-    "tdp": 1800
+    "tdp": 1800,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "gb300_nvl72",
@@ -1527,7 +1628,8 @@
     "int8": 165.0,
     "int4": null,
     "nvlink_bw": 1800,
-    "tdp": 1400
+    "tdp": 1400,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "b300_sxm",
@@ -1542,7 +1644,8 @@
     "int8": 153.5,
     "int4": null,
     "nvlink_bw": 1800,
-    "tdp": 1100
+    "tdp": 1100,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "gb200_nvl72",
@@ -1557,7 +1660,8 @@
     "int8": 5000.0,
     "int4": null,
     "nvlink_bw": 1800,
-    "tdp": 1200
+    "tdp": 1200,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "b200_sxm",
@@ -1572,7 +1676,8 @@
     "int8": 4500.0,
     "int4": null,
     "nvlink_bw": 1800,
-    "tdp": 1000
+    "tdp": 1000,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "h200_nvl",
@@ -1587,7 +1692,8 @@
     "int8": 1670.5,
     "int4": null,
     "nvlink_bw": 900,
-    "tdp": 600
+    "tdp": 600,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "h200_sxm",
@@ -1602,7 +1708,8 @@
     "int8": 1979.0,
     "int4": null,
     "nvlink_bw": 900,
-    "tdp": 700
+    "tdp": 700,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "h100_nvl",
@@ -1617,7 +1724,8 @@
     "int8": 1670.5,
     "int4": null,
     "nvlink_bw": 600,
-    "tdp": 400
+    "tdp": 400,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "h100_sxm",
@@ -1632,7 +1740,8 @@
     "int8": 1978.9,
     "int4": null,
     "nvlink_bw": 900,
-    "tdp": 700
+    "tdp": 700,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "h100_pcie",
@@ -1647,7 +1756,8 @@
     "int8": 1513.0,
     "int4": null,
     "nvlink_bw": 600,
-    "tdp": 350
+    "tdp": 350,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "l40s",
@@ -1662,7 +1772,8 @@
     "int8": 733.0,
     "int4": 1466.0,
     "nvlink_bw": null,
-    "tdp": 350
+    "tdp": 350,
+    "img": "https://d2vfia6k6wrouk.cloudfront.net/productimages/8b56407f-6ed8-4455-9983-b05800c70eb5/images/nvidia-l40-3qtr-1k.png"
   },
   {
     "id": "l40",
@@ -1677,7 +1788,8 @@
     "int8": 362.0,
     "int4": 724.0,
     "nvlink_bw": null,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "l4",
@@ -1692,7 +1804,8 @@
     "int8": 242.0,
     "int4": 484.0,
     "nvlink_bw": null,
-    "tdp": 72
+    "tdp": 72,
+    "img": "https://www.pny.com/productimages/F8BA18E3-C163-4BD4-B679-AFD300CBCE8D/images/L4_3QTR-Top-Left.png"
   },
   {
     "id": "a100_sxm_80g",
@@ -1707,7 +1820,8 @@
     "int8": 624.0,
     "int4": 1248.0,
     "nvlink_bw": 600,
-    "tdp": 400
+    "tdp": 400,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "a100_pcie_80g",
@@ -1722,7 +1836,8 @@
     "int8": 624.0,
     "int4": 1248.0,
     "nvlink_bw": 600,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "a100_sxm_40g",
@@ -1737,7 +1852,8 @@
     "int8": 624.0,
     "int4": 1248.0,
     "nvlink_bw": 600,
-    "tdp": 400
+    "tdp": 400,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "a100_pcie_40g",
@@ -1752,7 +1868,8 @@
     "int8": 624.0,
     "int4": 1248.0,
     "nvlink_bw": 600,
-    "tdp": 250
+    "tdp": 250,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "a40",
@@ -1767,7 +1884,8 @@
     "int8": 299.3,
     "int4": 598.6,
     "nvlink_bw": 112.5,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://images.morele.net/i1064/13120935_0_i1064.jpg"
   },
   {
     "id": "a30",
@@ -1782,7 +1900,8 @@
     "int8": 330.0,
     "int4": 660.0,
     "nvlink_bw": 200,
-    "tdp": 165
+    "tdp": 165,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "a16",
@@ -1797,7 +1916,8 @@
     "int8": 35.9,
     "int4": 71.8,
     "nvlink_bw": null,
-    "tdp": 250
+    "tdp": 250,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "a10",
@@ -1812,7 +1932,8 @@
     "int8": 250.0,
     "int4": 500.0,
     "nvlink_bw": null,
-    "tdp": 150
+    "tdp": 150,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "a2",
@@ -1827,7 +1948,8 @@
     "int8": 36.0,
     "int4": 72.0,
     "nvlink_bw": null,
-    "tdp": 60
+    "tdp": 60,
+    "img": "https://d2vfia6k6wrouk.cloudfront.net/productimages/69aa2af2-613c-4700-b039-addc00ab9128/images/6-nvidia-a2-3qtr-4.png"
   },
   {
     "id": "t4",
@@ -1842,7 +1964,8 @@
     "int8": 130.0,
     "int4": 260.0,
     "nvlink_bw": null,
-    "tdp": 70
+    "tdp": 70,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "v100s_pcie_32g",
@@ -1857,7 +1980,8 @@
     "int8": null,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 250
+    "tdp": 250,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "v100_sxm3_32g",
@@ -1872,7 +1996,8 @@
     "int8": null,
     "int4": null,
     "nvlink_bw": 300,
-    "tdp": 350
+    "tdp": 350,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "v100_sxm2_32g",
@@ -1887,7 +2012,8 @@
     "int8": null,
     "int4": null,
     "nvlink_bw": 300,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "v100_pcie_32g",
@@ -1902,7 +2028,8 @@
     "int8": null,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 250
+    "tdp": 250,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "v100_sxm2_16g",
@@ -1917,7 +2044,8 @@
     "int8": null,
     "int4": null,
     "nvlink_bw": 300,
-    "tdp": 300
+    "tdp": 300,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "v100_pcie_16g",
@@ -1932,7 +2060,8 @@
     "int8": null,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 250
+    "tdp": 250,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "rtx_pro_6000_se",
@@ -1947,7 +2076,8 @@
     "int8": 960.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 600
+    "tdp": 600,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   },
   {
     "id": "rtx_pro_4500_se",
@@ -1962,6 +2092,7 @@
     "int8": 408.0,
     "int4": null,
     "nvlink_bw": null,
-    "tdp": 165
+    "tdp": 165,
+    "img": "https://www.ask-corp.jp/products/images/nvidia/nvidia-h100_01.jpg"
   }
 ]

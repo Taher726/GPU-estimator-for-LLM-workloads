@@ -50,6 +50,7 @@ def list_gpus() -> list[GpuOut]:
             vram_gb=g.vram_gb,
             bandwidth_gbs=g.bandwidth_gbs,
             has_nvlink=bool(g.nvlink_gbs),
+            image_url=g.image_url,
         )
         for g in sorted(GPUS.values(), key=lambda g: g.id)
     ]

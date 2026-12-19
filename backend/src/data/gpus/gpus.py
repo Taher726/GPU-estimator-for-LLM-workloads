@@ -21,6 +21,7 @@ def _load(path: Path = DATA_FILE) -> dict[str, GPU]:
             tflops_int8=r.get("int8"),
             tflops_int4=r.get("int4"),
             nvlink_gbs=r.get("nvlink_bw"),
+            image_url=r.get("img"),
         )
         for r in rows
     }

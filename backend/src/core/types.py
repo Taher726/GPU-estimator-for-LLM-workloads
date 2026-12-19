@@ -63,6 +63,7 @@ class GPU:
     tflops_int4: float | None = None
     nvlink_gbs: float | None = None
     price_hour: float | None = None   # fill in later for cost-based ranking
+    image_url: str | None = None
 
 
 @dataclass(frozen=True)

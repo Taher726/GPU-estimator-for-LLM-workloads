@@ -97,6 +97,7 @@ class GpuOut(BaseModel):
     vram_gb: float
     bandwidth_gbs: float
     has_nvlink: bool
+    image_url: Optional[str] = None
 
 
 class DtypeOut(BaseModel):
