@@ -1,173 +1,113 @@
-"""Performance module: is it fast enough?
+"""Performance module: is it fast enough?  (merged version)
 
-Answers Question 3 of the project. Physical model (roofline):
+Roofline model:
+  * PREFILL reads the whole prompt at once      -> limited by COMPUTE.
+  * DECODE writes one token per step            -> limited by MEMORY BANDWIDTH
+    (each step reads the weights + the KV cache of every sequence).
 
-* PREFILL reads the whole prompt at once -> limited by COMPUTE (FLOPs).
-* DECODE generates one token per step   -> limited by MEMORY BANDWIDTH,
-  because each step must read the weights and the KV cache of every sequence.
-
-Every duration is an ideal figure divided by an efficiency factor (MBU/MFU)
-that you calibrate on real vLLM runs. The KV bytes per token are an INPUT
-(computed by memory.py) so this file does not depend on the memory module.
+Hardware details (bandwidth, link type) come from hardware.py, weights and KV
+sizes from memory.py, token lengths from workload.py.
 """
-from __future__ import annotations
-
-from src.core.calc.workload import avg_decode_seq_len, effective_prompt_len
-from src.core.constants import (
-    ACT_BYTES, BYTES_PER_PARAM, GB, INTERCONNECT_BW_GBS,
-    INTERCONNECT_LATENCY_S, MAX_UTILISATION, MBU, MFU,
-)
-from src.core.types import ModelSpec, PerfResult, Workload
 from dataclasses import dataclass
+from typing import Callable
+
+from src.core.calc.hardware import (
+    effective_bandwidth_gbs,
+    interconnect_bw_gbs,
+    interconnect_latency_s,
+    link_kind,
+)
+from src.core.calc.memory import kv_cache_per_token, weights_gb
+from src.core.calc.workload import avg_decode_seq_len, effective_prompt_len
+from src.core.constants import ACT_BYTES, BYTES_PER_PARAM, GB, MFU
+from src.core.types import ModelSpec, PerfResult, Workload
+from src.data.gpus.gpus import GPU
+
+try:  # FP8 capability is inferred from the GPU id until the catalog has `arch`
+    from src.data.gpu_catalog import supports_fp8
+except ImportError:  # pragma: no cover
+    def supports_fp8(gpu_id: str) -> bool:
+        return False
+
+_MAX_UTILISATION = 0.95   # clip for the queueing heuristic
 
 
 # --------------------------------------------------------------------------- #
-# Hardware / precision helpers
+# Shared helpers
 # --------------------------------------------------------------------------- #
-def _first(gpu, *names):
-    """First non-None attribute of `gpu`, accepting both naming schemes
-    (`GPUSpec`: tflops_fp16/bandwidth ... vs data catalog: tflops_bf16/
-    bandwidth_gbs ...)."""
-    for name in names:
-        value = getattr(gpu, name, None)
-        if value is not None:
-            return value
-    raise AttributeError(f"GPU object has none of the attributes {names}")
+def peak_flops(gpu: GPU, dtype: str) -> float:
+    """Dense tensor-core FLOP/s used for compute-bound work.
 
-
-def bytes_per_param(dtype: str) -> float:
-    try:
-        return BYTES_PER_PARAM[dtype]
-    except KeyError:
-        raise ValueError(f"Unknown dtype '{dtype}'. Known: {list(BYTES_PER_PARAM)}") from None
-
-
-def peak_tflops(gpu, wdtype: str) -> float:
-    """Dense tensor-core TFLOPS used for compute-bound work.
-
-    FP8 weights use the FP8 peak when the GPU has one. INT8/INT4 are treated as
-    weight-only quantisation: the maths still runs in FP16, so they use the FP16
-    peak (weight-only quantisation speeds up decode, not prefill).
+    Only FP8 weights may use the low-precision peak, and only on GPUs that
+    really have FP8 tensor cores (Ada, Hopper, Blackwell). On those the FP8 rate
+    equals the catalog's INT8 rate. INT8 and INT4 are treated as weight-only
+    quantisation: the maths still runs in BF16/FP16, so they use the BF16 peak.
+    A low-precision value that is not above BF16 is a data error and is ignored.
     """
-    fp8 = _first(gpu, "tflops_fp8", "tflops_int8")
-    if wdtype == "fp8" and fp8:
-        return float(fp8)
-    return float(_first(gpu, "tflops_fp16", "tflops_bf16"))
+    bf16 = gpu.tflops_bf16 * 1e12
+    if dtype == "fp8":
+        fp8_capable = bool(getattr(gpu, "tflops_fp8", None)) or supports_fp8(
+            getattr(gpu, "id", ""))
+        if fp8_capable:
+            fp8 = (getattr(gpu, "tflops_fp8", None) or gpu.tflops_int8 or 0) * 1e12
+            if fp8 > bf16:
+                return fp8
+    return bf16
 
 
-# --------------------------------------------------------------------------- #
-# Weights actually read per decode step (dense vs MoE)
-# --------------------------------------------------------------------------- #
-def moe_split(spec: ModelSpec) -> tuple[float, float] | None:
-    """Split an MoE model into (non_expert_params_b, params_per_expert_b).
+def kv_per_token(model: ModelSpec, kv_bytes: float = 2.0) -> float:
+    """KV-cache bytes per token for this model (MLA compression included).
 
-    Known: total P, active A, E experts, k experts used per token.
-        A = non_expert + k * e        P = non_expert + E * e
-        =>  e = (P - A) / (E - k)     non_expert = P - E * e
-    Returns None when the catalog data is inconsistent.
+    Sliding-window and linear-attention layers are NOT handled yet.
     """
-    E, k = spec.experts, spec.experts_per_token
-    if not spec.is_moe or k <= 0 or E <= k:
-        return None
-    e = (spec.params_b - spec.active_params_b) / (E - k)
-    non_expert = spec.params_b - E * e
-    if e <= 0 or non_expert < 0:
-        return None
-    return non_expert, e
+    return kv_cache_per_token(model.layers, model.kv_heads, model.head_dim,
+                              kv_bytes, model.mla_ratio)
 
 
-def weights_read_bytes(spec: ModelSpec, batch: int, wdtype: str) -> float:
-    """Bytes of weights read from memory in ONE decode step.
-
-    Dense: all the weights, whatever the batch (one read serves every user).
-    MoE:   non-expert weights + the experts touched by the batch. Assuming
-    uniform routing, the expected number of distinct experts hit by `batch`
-    tokens is  E * (1 - (1 - k/E)^batch).  Batch 1 -> k experts (= active
-    params); large batch -> nearly all experts (= total params).
-    If the MoE data is inconsistent we conservatively read all weights.
-    """
-    bpp = bytes_per_param(wdtype)
-    split = moe_split(spec) if spec.is_moe else None
-    if not spec.is_moe or split is None:
-        return spec.params_b * GB * bpp
-    non_expert, per_expert = split
-    E, k = spec.experts, spec.experts_per_token
-    touched = E * (1 - (1 - k / E) ** batch)
-    return (non_expert + touched * per_expert) * GB * bpp
-
-
-def kv_shard_factor(spec: ModelSpec, tp: int) -> int:
+def kv_shard_factor(model: ModelSpec, tp: int) -> int:
     """By how much tensor parallelism divides the KV cache per GPU.
 
-    KV heads are split across TP ranks, but never below 1 head per rank:
-    with tp > kv_heads the KV cache is duplicated. MLA latents are replicated.
+    KV heads are split across ranks but never below one head per rank, so with
+    tp > kv_heads the cache is duplicated. MLA latents are replicated.
     """
-    if spec.mla_ratio < 1:
+    if model.mla_ratio < 1:
         return 1
-    return max(1, min(tp, spec.kv_heads))
+    return max(1, min(tp, model.kv_heads))
 
 
-# --------------------------------------------------------------------------- #
-# Communication (tensor parallelism)
-# --------------------------------------------------------------------------- #
-def gpu_link_bw_gbs(gpu, interconnect: str) -> float | None:
-    """Per-direction NVLink bandwidth taken from the GPU catalog, if present.
+def tp_comm_time_s(model: ModelSpec, gpu: GPU, tp: int, tokens: float) -> float:
+    """Time the GPUs spend exchanging results (tensor parallelism).
 
-    Vendor `nvlink_bw` figures are TOTAL bidirectional (A100 = 600, H100 = 900),
-    so one direction is half. Returns None -> fall back to constants.py.
-    """
-    nv = getattr(gpu, "nvlink_gbs", None)
-    if interconnect == "nvlink" and nv:
-        return nv / 2
-    return None
-
-
-def tp_comm_time_s(spec: ModelSpec, n_tokens: int, tp: int,
-                   interconnect: str = "nvlink",
-                   link_bw_gbs: float | None = None) -> float:
-    """Time spent in all-reduce per forward pass with tensor parallelism.
-
-    Two all-reduces per layer (after attention and after the MLP). Ring
-    all-reduce moves 2(tp-1)/tp x message size per GPU, plus a latency term:
-
-        t = 2 x layers x ( latency + 2(tp-1)/tp x message / bandwidth )
-        message = n_tokens x hidden_size x ACT_BYTES
+    Two all-reduces per layer; a ring all-reduce moves 2(tp-1)/tp x message.
     """
     if tp <= 1:
         return 0.0
-    bw = (link_bw_gbs or INTERCONNECT_BW_GBS[interconnect]) * GB
-    lat = INTERCONNECT_LATENCY_S[interconnect]
-    message = n_tokens * spec.hidden_size * ACT_BYTES
-    per_allreduce = lat + 2 * (tp - 1) / tp * message / bw
-    return 2 * spec.layers * per_allreduce
+    msg_bytes = tokens * model.hidden_size * ACT_BYTES
+    transfer = 2 * (tp - 1) / tp * msg_bytes / (interconnect_bw_gbs(gpu) * GB)
+    return 2 * model.layers * (interconnect_latency_s(gpu) + transfer)
 
 
 # --------------------------------------------------------------------------- #
-# Prefill
+# DECODE: time per token
 # --------------------------------------------------------------------------- #
-def prefill_time_s(spec: ModelSpec, tokens: int, gpu, tp: int = 1,
-                   wdtype: str = "fp16", interconnect: str = "nvlink",
-                   mfu: float = MFU, include_attention: bool = True) -> float:
-    """Compute-bound time to process `tokens` prompt tokens.
+def params_read_per_step_b(model: ModelSpec, batch: int) -> float:
+    """Billions of parameters read in ONE decode step.
 
-        FLOPs = 2 x active_params x tokens                (matrix multiplications)
-              + 2 x layers x hidden x tokens^2            (causal attention, optional)
-        time  = FLOPs / (peak_TFLOPS x MFU x tp)  +  TP communication
-
-    The quadratic attention term is small below ~4k tokens and grows beyond.
-    It ignores sliding-window layers, so it slightly overestimates for them.
+    Dense: all of them. MoE: one token touches k of E experts, a bigger batch
+    touches more. With uniform routing the expected share of experts touched is
+    c = 1 - (1 - k/E)^batch, and the read interpolates between `active_params`
+    (batch 1) and `params` (large batch). Algebraically equal to
+    non_expert + touched_experts x params_per_expert.
     """
-    flops = 2 * spec.active_params_b * GB * tokens
-    if include_attention:
-        flops += 2 * spec.layers * spec.hidden_size * tokens ** 2
-    rate = peak_tflops(gpu, wdtype) * 1e12 * mfu * tp
-    return flops / rate + tp_comm_time_s(spec, tokens, tp, interconnect,
-                                      gpu_link_bw_gbs(gpu, interconnect))
+    total, active = model.params_b, model.active_params_b
+    if (not model.is_moe or model.experts <= 0 or model.experts_per_token <= 0
+            or model.experts_per_token >= model.experts):
+        return total
+    share_one = model.experts_per_token / model.experts
+    touched = 1 - (1 - share_one) ** batch
+    return active + (total - active) * (touched - share_one) / (1 - share_one)
 
 
-# --------------------------------------------------------------------------- #
-# Decode
-# --------------------------------------------------------------------------- #
 @dataclass(frozen=True)
 class DecodeStep:
     mem_s: float
@@ -177,60 +117,43 @@ class DecodeStep:
     bottleneck: str
 
 
-def decode_bytes_per_step(spec: ModelSpec, batch: int, seq_len: float,
-                          kv_bytes_per_token: float, wdtype: str, tp: int) -> float:
-    """Bytes read PER GPU in one decode step.
-
-        weights_read / tp   +   batch x kv_bytes_per_token x seq_len / kv_shard
-    """
-    weights = weights_read_bytes(spec, batch, wdtype) / tp
-    kv = batch * kv_bytes_per_token * seq_len / kv_shard_factor(spec, tp)
-    return weights + kv
-
-
-def decode_mem_time_s(bytes_read: float, gpu, mbu: float = MBU) -> float:
-    """Time to stream `bytes_read` through the memory bus at MBU x peak."""
-    return bytes_read / (_first(gpu, "bandwidth", "bandwidth_gbs") * GB * mbu)
-
-
-def decode_compute_time_s(spec: ModelSpec, batch: int, gpu, tp: int = 1,
-                          wdtype: str = "fp16", mfu: float = MFU) -> float:
-    """Compute time of a decode step: each sequence costs 2 x active params.
-
-    The small attention FLOPs over the context are neglected in decode.
-    """
-    flops = batch * 2 * spec.active_params_b * GB
-    return flops / (peak_tflops(gpu, wdtype) * 1e12 * mfu * tp)
-
-
-def decode_step(spec: ModelSpec, gpu, batch: int, seq_len: float,
-                kv_bytes_per_token: float, wdtype: str = "fp16", tp: int = 1,
-                interconnect: str = "nvlink", mbu: float = MBU,
+def decode_step(model: ModelSpec, gpu: GPU, tp: int, batch: int, ctx_len: float,
+                dtype: str = "fp16", kv_bytes: float = 2.0,
                 mfu: float = MFU) -> DecodeStep:
     """One decode step: TPOT = max(memory time, compute time) + TP communication."""
-    mem = decode_mem_time_s(
-        decode_bytes_per_step(spec, batch, seq_len, kv_bytes_per_token, wdtype, tp),
-        gpu, mbu)
-    comp = decode_compute_time_s(spec, batch, gpu, tp, wdtype, mfu)
-    comm = tp_comm_time_s(spec, batch, tp, interconnect,
-                          gpu_link_bw_gbs(gpu, interconnect))
-    return DecodeStep(mem, comp, comm, max(mem, comp) + comm,
-                      "memory" if mem >= comp else "compute")
+    weight_bytes = weights_gb(params_read_per_step_b(model, batch),
+                              BYTES_PER_PARAM[dtype]) * GB
+    kv_read = batch * ctx_len * kv_per_token(model, kv_bytes)
+    # weights are split over tp; the KV cache only over min(tp, kv_heads)
+    mem_time = (weight_bytes / tp + kv_read / kv_shard_factor(model, tp)) / (
+        effective_bandwidth_gbs(gpu) * GB)
+
+    flops = 2 * model.active_params_b * 1e9 * batch
+    compute_time = flops / (tp * peak_flops(gpu, dtype) * mfu)
+    comm_time = tp_comm_time_s(model, gpu, tp, tokens=batch)
+    return DecodeStep(mem_time, compute_time, comm_time,
+                      max(mem_time, compute_time) + comm_time,
+                      "memory" if mem_time >= compute_time else "compute")
 
 
-def critical_batch_size(spec: ModelSpec, gpu, seq_len: float,
-                        kv_bytes_per_token: float, wdtype: str = "fp16",
-                        tp: int = 1, mbu: float = MBU, mfu: float = MFU,
+def decode_step_times(model: ModelSpec, gpu: GPU, tp: int, batch: int,
+                      ctx_len: float, dtype: str = "fp16",
+                      kv_bytes: float = 2.0) -> tuple[float, float, float]:
+    """Tuple form kept for backward compatibility: (memory, compute, comm)."""
+    s = decode_step(model, gpu, tp, batch, ctx_len, dtype, kv_bytes)
+    return s.mem_s, s.compute_s, s.comm_s
+
+
+def critical_batch_size(model: ModelSpec, gpu: GPU, tp: int, ctx_len: float,
+                        dtype: str = "fp16", kv_bytes: float = 2.0,
                         max_batch: int = 65536) -> int | None:
-    """Smallest batch where decode becomes compute-bound (None = never).
+    """Smallest batch where decode is compute-bound, or None if it never is.
 
-    Each extra sequence adds compute (2 x active params) but ALSO adds KV bytes
-    to read. When the KV read per sequence costs more time than its compute,
-    decode stays memory-bound at every batch size (typical for long contexts).
+    Each extra sequence adds compute but also KV bytes to read; with long
+    contexts the KV read dominates at every batch size (None).
     """
     def compute_bound(b: int) -> bool:
-        s = decode_step(spec, gpu, b, seq_len, kv_bytes_per_token, wdtype, tp,
-                        mbu=mbu, mfu=mfu)
+        s = decode_step(model, gpu, tp, b, ctx_len, dtype, kv_bytes)
         return s.compute_s >= s.mem_s
 
     if not compute_bound(max_batch):
@@ -246,15 +169,37 @@ def critical_batch_size(spec: ModelSpec, gpu, seq_len: float,
 
 
 # --------------------------------------------------------------------------- #
+# PREFILL: time to first token
+# --------------------------------------------------------------------------- #
+def prefill_time_s(model: ModelSpec, gpu: GPU, tp: int, prompt_tokens: int,
+                   prefix_hit_rate: float = 0.0, dtype: str = "fp16",
+                   mfu: float = MFU, include_attention: bool = True) -> float:
+    """Compute-bound time to process the prompt (the TTFT without queueing).
+
+    Cached prefix tokens cost no matrix-multiply FLOPs, but the NEW tokens still
+    attend to them. Attention pairs for positions cached..P-1 number
+    (P^2 - cached^2) / 2, at 4 x hidden FLOPs per pair per layer.
+    """
+    new = effective_prompt_len(prompt_tokens, prefix_hit_rate)
+    cached = prompt_tokens - new
+
+    flops = 2 * model.active_params_b * 1e9 * new
+    if include_attention:
+        flops += 2 * model.layers * model.hidden_size * (prompt_tokens ** 2 - cached ** 2)
+
+    compute = flops / (tp * peak_flops(gpu, dtype) * mfu)
+    return compute + tp_comm_time_s(model, gpu, tp, tokens=new)
+
+
+# --------------------------------------------------------------------------- #
 # Queueing (heuristic) and SLO check
 # --------------------------------------------------------------------------- #
 def queueing_factor(utilisation: float) -> float:
-    """Heuristic TTFT inflation under load: 1 / (1 - rho), rho clipped at 0.95.
+    """Heuristic TTFT inflation 1 / (1 - rho), rho clipped at 0.95.
 
-    M/M/1-style approximation. It captures that waiting time explodes as the
-    system nears saturation; it is NOT an exact model of vLLM's scheduler.
+    M/M/1-style approximation, NOT an exact model of vLLM's scheduler.
     """
-    rho = min(max(utilisation, 0.0), MAX_UTILISATION)
+    rho = min(max(utilisation, 0.0), _MAX_UTILISATION)
     return 1.0 / (1.0 - rho)
 
 
@@ -271,38 +216,35 @@ def meets_slo(perf: PerfResult, workload: Workload) -> tuple[bool, list[str]]:
 
 
 # --------------------------------------------------------------------------- #
-# Main entry point
+# Everything together
 # --------------------------------------------------------------------------- #
-def estimate_performance(spec: ModelSpec, gpu, workload: Workload, batch: int,
-                         kv_bytes_per_token: float, wdtype: str = "fp16",
-                         tp: int = 1, interconnect: str = "nvlink",
-                         mbu: float = MBU, mfu: float = MFU,
+def estimate_performance(model: ModelSpec, gpu: GPU, tp: int, workload: Workload,
+                         batch: int, dtype: str = "fp16", kv_bytes: float = 2.0,
                          utilisation: float | None = None) -> PerfResult:
-    """Predict TTFT, TPOT, throughput and latency for ONE configuration.
+    """Predict TTFT, TPOT and throughput for `batch` concurrent requests."""
+    if tp < 1 or batch < 1:
+        raise ValueError("tp and batch must be >= 1")
+    if dtype not in BYTES_PER_PARAM:
+        raise ValueError(f"Unknown dtype '{dtype}'. Options: {list(BYTES_PER_PARAM)}")
 
-    `batch` = number of sequences decoded together (from resolve_concurrency).
-    `kv_bytes_per_token` comes from memory.kv_cache_per_token (already includes
-    the KV dtype and MLA compression).
-    """
-    if batch < 1:
-        raise ValueError("batch must be >= 1")
+    ctx = avg_decode_seq_len(workload.input_tokens, workload.output_tokens, model.max_ctx)
+    step = decode_step(model, gpu, tp, batch, ctx, dtype, kv_bytes)
+    ttft = prefill_time_s(model, gpu, tp, workload.input_tokens,
+                          workload.prefix_hit_rate, dtype)
+
     warnings: list[str] = []
+    if workload.input_tokens + workload.output_tokens > model.max_ctx:
+        warnings.append(
+            f"prompt + output exceeds the model context ({model.max_ctx} tokens)")
+    if tp > 1 and link_kind(gpu) == "pcie":
+        warnings.append("tensor parallelism over PCIe (no NVLink): communication is slow")
+    if tp > model.kv_heads and model.mla_ratio >= 1:
+        warnings.append(f"tp={tp} > kv_heads={model.kv_heads}: KV cache is duplicated")
+    if model.is_moe and 0 < model.experts_per_token < model.experts:
+        share = model.experts_per_token / model.experts
+        if model.params_b - (model.params_b - model.active_params_b) / (1 - share) < 0:
+            warnings.append("inconsistent MoE data: active params too small for top-k")
 
-    seq_len = avg_decode_seq_len(workload.input_tokens, workload.output_tokens,
-                                 spec.max_ctx)
-    if workload.input_tokens + workload.output_tokens > spec.max_ctx:
-        warnings.append("input + output exceeds the model context window")
-    if tp > spec.kv_heads and spec.mla_ratio >= 1:
-        warnings.append(f"tp={tp} > kv_heads={spec.kv_heads}: KV cache is duplicated")
-    if spec.is_moe and moe_split(spec) is None:
-        warnings.append("inconsistent MoE data: reading all weights (conservative)")
-
-    prompt = effective_prompt_len(workload.input_tokens, workload.prefix_hit_rate)
-    prefill = prefill_time_s(spec, prompt, gpu, tp, wdtype, interconnect, mfu)
-    step = decode_step(spec, gpu, batch, seq_len, kv_bytes_per_token, wdtype,
-                       tp, interconnect, mbu, mfu)
-
-    ttft = prefill
     if utilisation is not None:
         ttft *= queueing_factor(utilisation)
         if utilisation > 0.8:
@@ -318,6 +260,14 @@ def estimate_performance(spec: ModelSpec, gpu, workload: Workload, batch: int,
         decode_mem_time_s=step.mem_s,
         decode_compute_time_s=step.compute_s,
         tp_comm_time_s=step.comm_s,
-        prefill_time_s=prefill,
+        prefill_time_s=ttft,
         warnings=warnings,
     )
+
+
+def make_perf_fn(model: ModelSpec, gpu: GPU, tp: int, workload: Workload,
+                 dtype: str = "fp16", kv_bytes: float = 2.0,
+                 utilisation: float | None = None) -> Callable[[int], PerfResult]:
+    """Fix everything except the batch: the shape `resolve_concurrency` expects."""
+    return lambda batch: estimate_performance(model, gpu, tp, workload, batch,
+                                               dtype, kv_bytes, utilisation)

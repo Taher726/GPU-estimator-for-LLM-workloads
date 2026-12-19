@@ -123,6 +123,7 @@
         "layers": 27,
         "kv_heads": 16,
         "head_dim": 128,
+        "mla_ratio": 0.140625,
         "hidden_size": 2048,
         "max_ctx": 131072,
         "tags": [
@@ -150,6 +151,7 @@
         "query_heads": 128,
         "kv_heads": 128,
         "head_dim": 128,
+        "mla_ratio": 0.0176,
         "hidden_size": 5120,
         "max_ctx": 131072,
         "tags": [
